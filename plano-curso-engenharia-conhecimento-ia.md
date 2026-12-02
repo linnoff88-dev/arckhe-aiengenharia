@@ -1,6 +1,6 @@
 # Plano de Curso ê¢â¬â Engenharia de Conhecimento da IA (v2)
 
-> Formato **ARCKHê AI** êÂ· 6 trilhas (1 por camada da PirêÂ¢mide da InteligêÂªncia Aplicada) êÂ· **muito conteêÂºdo, muita prêÂ¡tica, muitos exemplos** êÂ· eixo dedicado a **quem estêÂ¡ entrando tarde** êÂ· motor de **marketing viral** embutido êÂ· **Prova da PirêÂ¢mide** no final, com correêÂ§êÂ£o instantêÂ¢nea e badge compartilhêÂ¡vel.
+> Formato **ARCKHÉ AI** êÂ· 6 trilhas (1 por camada da PirêÂ¢mide da InteligêÂªncia Aplicada) êÂ· **muito conteêÂºdo, muita prêÂ¡tica, muitos exemplos** êÂ· eixo dedicado a **quem estêÂ¡ entrando tarde** êÂ· motor de **marketing viral** embutido êÂ· **Prova da PirêÂ¢mide** no final, com correêÂ§êÂ£o instantêÂ¢nea e badge compartilhêÂ¡vel.
 
 ---
 
@@ -312,7 +312,7 @@ Total: **13 mêÂ³dulos + prova final**. Carga: ~12ê¢â¬â15h.
 - **12 questêÂµes** de mêÂºltipla escolha ê¢â¬â 2 por camada, em ordem da pirêÂ¢mide.
 - Cada questêÂ£o êÂ© um **mini-caso prêÂ¡tico** ("Maria pediu X e recebeu Y genêÂ©rico. Qual camada falhou?"), nunca decoreba.
 - **CorreêÂ§êÂ£o instantêÂ¢nea, questêÂ£o a questêÂ£o**: clicou ê¢â â vêÂª na hora se acertou + **gabarito comentado** (por que a certa êÂ© certa E por que cada errada êÂ© errada). Errar tambêÂ©m ensina.
-- 100% client-side (HTML+JS, padrêÂ£o ARCKHê) ê¢â¬â sem cadastro, sem backend, roda no GitHub Pages.
+- 100% client-side (HTML+JS, padrêÂ£o ARCKHÉ) ê¢â¬â sem cadastro, sem backend, roda no GitHub Pages.
 
 ### Resultado = badge compartilhêÂ¡vel (motor viral nêÂº 2)
 - 0ê¢â¬â4: **Explorador da Base** ê°Å¸Å¸Â¢ êÂ· 5ê¢â¬â8: **Construtor de Contexto** ê°Å¸Å¸Â£ êÂ· 9ê¢â¬â11: **Arquiteto de Sistemas** ê°Å¸Å¸Â¦ êÂ· 12: **Engenheiro de EvoluêÂ§êÂ£o** ê°Å¸ÅÂ¹
@@ -388,7 +388,7 @@ Roteiro pronto a partir das frases-êÂ¢ncora ê¢â¬â produêÂ§�
 6. **"Na sua profissêÂ£o"** ê¢â¬â 5 perfis, 1 linha cada.
 7. **O kit que vocêÂª leva** (os 6 artefatos + mapa-portfêÂ³lio).
 8. **Prova da PirêÂ¢mide** (teaser do badge).
-9. **CTA final + ARCKHê AI** (`text-sky-400`).
+9. **CTA final + ARCKHÉ AI** (`text-sky-400`).
 
 ---
 
@@ -400,10 +400,10 @@ Roteiro pronto a partir das frases-êÂ¢ncora ê¢â¬â produêÂ§�
 4. Trilha **4** (Aproveitamento).
 5. Trilhas **5 e 6** (Arquitetura, EvoluêÂ§êÂ£o + capstone portfêÂ³lio).
 6. **Prova da PirêÂ¢mide** + badges.
-7. RevisêÂ£o com `revisar-curso` + registro no **portal ARCKHê AI**.
+7. RevisêÂ£o com `revisar-curso` + registro no **portal ARCKHÉ AI**.
 8. ProduêÂ§êÂ£o dos 6 reels (skills de vêÂ­deo) conforme sequêÂªncia de lanêÂ§amento.
 
-PadrêÂµes ARCKHê em todas as pêÂ¡ginas: nav completo, theme toggle, SVG futurista por mêÂ³dulo, mapa da trilha, ê¢â°Â¥6 têÂ³picos/mêÂ³dulo, ARCKHê AI.
+PadrêÂµes ARCKHÉ em todas as pêÂ¡ginas: nav completo, theme toggle, SVG futurista por mêÂ³dulo, mapa da trilha, ê¢â°Â¥6 têÂ³picos/mêÂ³dulo, ARCKHÉ AI.
 
 > **Nota comercial:** se o curso for comercial, imagens raster via `qwen-edit-2511` (FLUX klein/dev êÂ© non-commercial). SVGs inline sem restriêÂ§êÂ£o.
 
