@@ -1,635 +1,46 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>MêÂ³dulo 1.0 ê¢â¬â Base Cero | PirêÂ¡mide de la IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="es"> <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 1.0 — Base Cero | Pirámide de la IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            primary: '#FACC15',
+            primary: '#6C67BD',
             dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
           }
         }
       }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-
-    /* Light mode overrides - OBRIGATORIO */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-
-    /* Light mode - cores de acento (trilha emerald) */
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5, 150, 105, 0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
-    html:not(.dark) .hover\:bg-emerald-500\/30:hover { background-color: rgba(5, 150, 105, 0.18); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5, 150, 105, 0.06); }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; }
-    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225, 29, 72, 0.08); }
-
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.06); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185, 28, 28, 0.06); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185, 28, 28, 0.25); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-
-    html:not(.dark) .text-primary { color: #a16207; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161, 98, 7, 0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
-    html:not(.dark) .text-yellow-400 { color: #a16207; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
-
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/es/curso/trilha1/"/><link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/en/es/curso/trilha1/"/><link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/es/es/curso/trilha1/"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-0.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-0.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-0.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
-<!-- NAVIGATION -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">ê°Å¸âÂº</span>
-<span class="font-bold text-lg hidden sm:inline">PirêÂ¡mide de la IA</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Prompt</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">IntenciêÂ³n</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Contexto</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
-<span class="sm:hidden">T4</span><span class="hidden sm:inline">Aprovechamiento</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html">
-<span class="sm:hidden">T5</span><span class="hidden sm:inline">Arquitectura</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha6/index.html">
-<span class="sm:hidden">T6</span><span class="hidden sm:inline">EvoluciêÂ³n</span>
-</a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20">
-<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-</svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20">
-<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Inicio</a>
-<span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Ruta 1</a>
-<span>/</span>
-<span class="text-emerald-400">MêÂ³dulo 1.0</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">
-        MêâDULO 1.0
-      </span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">ê°Å¸ÅÂ± Base Cero ê¢â¬â para quienes reciêÂ©n empiezan</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">
-        êÂ¿Nunca usaste IA, o la usaste una vez y te rendiste? Este mêÂ³dulo es para ti. Sin jerga, sin prisa, sin vergêÂ¼enza: en 40 minutos entiendes quêÂ© es la herramienta, derribas los 3 mitos que te frenan y tienes tu primera conversaciêÂ³n que funciona ê¢â¬â sabiendo verificar lo que recibes.
-      </p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-emerald-400">7</div>
-<div class="text-xs text-neutral-400">Temas</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-emerald-400">40</div>
-<div class="text-xs text-neutral-400">Minutos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-emerald-400">BêÂ¡sico</div>
-<div class="text-xs text-neutral-400">Nivel</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-<div class="text-xl font-bold text-emerald-400">PrêÂ¡ctica</div>
-<div class="text-xs text-neutral-400">Tipo</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- TOPICO 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">ê°Å¸Â¤â QuêÂ© es la IA generativa ê¢â¬â en 1 frase honesta</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Empecemos sin exageraciones ni alarmismo. <strong class="text-emerald-400">La IA generativa es un programa que aprendiêÂ³ patrones de miles de millones de textos y usa esos patrones para generar respuestas nuevas a lo que le pides.</strong> Solo eso. No es un robot consciente, no te lee la mente, no êÂ«sabeêÂ» las cosas como têÂº las sabes: predice, con altêÂ­sima sofisticaciêÂ³n, quêÂ© texto tiene sentido que venga a continuaciêÂ³n.
-      </p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center">
-<span class="mr-2">ê°Å¸Å½â</span> La analogêÂ­a que lo desbloquea todo
-        </h3>
-<p class="text-neutral-300 mb-4">
-          Piensa en un <strong>asistente reciêÂ©n contratado, absurdamente bien informado, que nunca ha trabajado en TU empresa</strong>. Ha leêÂ­do prêÂ¡cticamente todo lo que existe, pero no conoce a tu cliente, tu producto ni tu tono. Si le das instrucciones vagas, te entrega algo genêÂ©rico. Si te explicas bien, te sorprende.
-        </p>
-<p class="text-neutral-300">
-          Toda la PirêÂ¡mide de la IA nace de esta constataciêÂ³n: <strong class="text-emerald-400">la calidad de lo que sale depende de la calidad de lo que entra</strong>. No necesitas entender las matemêÂ¡ticas que hay detrêÂ¡s: necesitas aprender a dar buenas instrucciones.
-        </p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">ê¢Åâ Lo que la IA NO es</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span>Una mente consciente que "entiende" como un ser humano</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span>Un orêÂ¡culo infalible ê¢â¬â se equivoca con seguridad</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span>Un sustituto de tu responsabilidad profesional</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span>Algo que solo un programador puede usar</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">ê¢Åâ Lo que la IA ES</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span>Un generador de textos, ideas y estructuras bajo demanda</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span>Un acelerador brutal para los borradores y las primeras versiones</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span>Un compaêÂ±ero de conversaciêÂ³n que mejora con instrucciones claras</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span>Una habilidad que se aprende, a cualquier edad</span></li>
-</ul>
-</div>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">EstêÂ¡ndares</h4>
-<p class="text-xs text-neutral-400">La IA aprendiêÂ³ patrones de miles de millones de textos</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">PredicciêÂ³n</h4>
-<p class="text-xs text-neutral-400">Genera el texto mêÂ¡s probable, no la "verdad"</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">Entrada ê¢â â Salida</h4>
-<p class="text-xs text-neutral-400">Buen pedido, buena respuesta. Pedido vago, respuesta vaga</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">Habilidad</h4>
-<p class="text-xs text-neutral-400">Usar bien se puede aprender: es lo que enseêÂ±a este curso</p>
-</div>
-</div>
-</section>
-<!-- TOPICO 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">ê°Å¸âÂ¤ Vocabulario mêÂ­nimo ê¢â¬â las 4 palabras que bastan</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        No necesitas memorizar 50 têÂ©rminos têÂ©cnicos. Necesitas <strong class="text-emerald-400">cuatro</strong>. Con ellos, puedes leer cualquier tutorial, ver cualquier video y entender cualquier conversaciêÂ³n sobre IA sin sentirte excluido.
-      </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-<div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-2">ê°Å¸Â§Â  Modelo</h4>
-<p class="text-sm text-neutral-300">El "cerebro" entrenado: GPT, Claude, Gemini. Cada modelo tiene una personalidad y fortalezas diferentes, pero todos obedecen las mismas reglas para hacer una buena solicitud.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-2">ê¢ÅÂê¯Â¸Â Prompt</h4>
-<p class="text-sm text-neutral-300">Tu pedido: el mensaje que envêÂ­as. Es la palabra mêÂ¡s importante de este curso: toda la capa 1 de la pirêÂ¡mide trata sobre escribir mejores prompts.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-2">ê°Å¸âÂ¬ Respuesta</h4>
-<p class="text-sm text-neutral-300">Lo que devuelve el modelo. No es un veredicto final: es un borrador que puedes perfeccionar pidiendo ajustes; la conversaciêÂ³n continêÂºa.</p>
-</div>
-<div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-2">ê°Å¸ÂªÅ¸ Ventana de contexto</h4>
-<p class="text-sm text-neutral-300">La êÂ«memoriaêÂ» de la conversaciêÂ³n actual: todo lo que se ha dicho hasta ahora. Cuando la conversaciêÂ³n se alarga demasiado, se empieza a olvidar el inicio. ConversaciêÂ³n nueva = memoria en cero.</p>
-</div>
-</div>
-<div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6 overflow-hidden">
-<svg aria-label="La ventana de contexto es una caja que contiene las instrucciones, el historial de la conversaciêÂ³n y tu pedido actual: todo lo que el modelo ve para generar la respuesta" class="w-full h-auto" role="img" viewbox="0 0 1000 280">
-<defs>
-<lineargradient id="m10-grad" x1="0" x2="1" y1="0" y2="1">
-<stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop>
-</lineargradient>
-<filter height="180%" id="m10-glow" width="180%" x="-40%" y="-40%">
-<fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
-</filter>
-<pattern height="32" id="m10-grid" patternunits="userSpaceOnUse" width="32">
-<circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle>
-</pattern>
-<marker id="m10-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-</defs>
-<rect fill="url(#m10-grid)" height="280" width="1000" x="0" y="0"></rect>
-<g filter="url(#m10-glow)"><rect fill="#0e2018" height="200" rx="16" stroke="url(#m10-grad)" stroke-width="2.5" width="540" x="60" y="40"></rect></g>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="17" font-weight="600" text-anchor="middle" x="330" y="74">Ventana de contexto</text>
-<text fill="#a7e8cd" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="330" y="94">todo lo que el modelo ve ahora</text>
-<g font-family="Inter,sans-serif" font-size="13" font-weight="600">
-<rect fill="#0e1b26" height="92" rx="10" stroke="#38bdf8" stroke-width="2" width="146" x="92" y="116"></rect>
-<text fill="#bfe6ff" text-anchor="middle" x="165" y="158">Instrucciones</text>
-<text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="165" y="178">quiêÂ©n debe ser la IA</text>
-<rect fill="#0e1b26" height="92" rx="10" stroke="#38bdf8" stroke-width="2" width="146" x="256" y="116"></rect>
-<text fill="#bfe6ff" text-anchor="middle" x="329" y="158">Historial</text>
-<text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="329" y="178">la conversaciêÂ³n hasta aquêÂ­</text>
-<rect fill="#0e1b26" height="92" rx="10" stroke="#38bdf8" stroke-width="2" width="146" x="420" y="116"></rect>
-<text fill="#bfe6ff" text-anchor="middle" x="493" y="158">Tu pedido</text>
-<text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="493" y="178">el prompt actual</text>
-</g>
-<path d="M600,140 L760,140" fill="none" marker-end="url(#m10-ah)" opacity="0.65" stroke="#34d399" stroke-width="2"></path>
-<rect fill="#0e2018" height="72" rx="14" stroke="#34d399" stroke-width="2" width="190" x="760" y="104"></rect>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="855" y="134">Respuesta</text>
-<text fill="#a7e8cd" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="855" y="156">generada a partir de lo que estêÂ¡ en la ventana</text>
-</svg>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-<span class="mr-2">ê°Å¸âÂ¡</span> Consejo prêÂ¡ctico
-        </h3>
-<p class="text-neutral-300">Cuando la IA "olvide" algo que dijiste al principio de una conversaciêÂ³n larga, no discutas con ella ê¢â¬â <strong>recuerda en 1 frase</strong> ("recuerda: el pêÂºblico es principiante y el tono es informal"). Acabas de volver a colocar la informaciêÂ³n en la ventana de contexto. Este gesto sencillo resuelve el 90% de las "amnesias".</p>
-</div>
-</section>
-<!-- TOPICO 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">ê°Å¸âÂ±ê¯Â¸Â CêÂ³mo abrir y conversar ê¢â¬â los pasos exactos</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        La mayor barrera para quien llega tarde no es intelectual, sino prêÂ¡ctica. <strong class="text-emerald-400">"êÂ¿DêÂ³nde hago clic?"</strong> Este es el camino a las 3 herramientas mêÂ¡s usadas. Todas tienen una versiêÂ³n gratuita suficiente para este curso completo.
-      </p>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-<span class="text-emerald-400 font-bold">1</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Elige UNA herramienta (no las tres)</h4>
-<p class="text-sm text-neutral-400 mb-3">chatgpt.com êÂ· claude.ai êÂ· gemini.google.com</p>
-<p class="text-neutral-300 text-sm">Cualquiera sirve. La diferencia entre ellas es menor que la diferencia entre una buena solicitud y una mala. Elegir demasiado es postergar: toma la primera que se abra.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-<span class="text-emerald-400 font-bold">2</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">Crea una cuenta gratuita y encuentra el campo de texto</h4>
-<p class="text-sm text-neutral-400 mb-3">Correo electrêÂ³nico o cuenta de Google êÂ· 2 minutos</p>
-<p class="text-neutral-300 text-sm">Al entrar, verêÂ¡s un campo de texto en la parte inferior de la pantalla, igual que en WhatsApp. AhêÂ­ sucede todo. Escribe, presiona Enter y la respuesta aparece arriba.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-<span class="text-emerald-400 font-bold">3</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">ContinêÂºa la conversaciêÂ³n ê¢â¬â no empieces de nuevo</h4>
-<p class="text-sm text-neutral-400 mb-3">El hêÂ¡bito que distingue al principiante del usuario fluido</p>
-<p class="text-neutral-300 text-sm">êÂ¿La respuesta llegêÂ³ incompleta? <strong>Responde en la misma conversaciêÂ³n</strong>: êÂ«ahora acêÂ³rtaloêÂ», êÂ«da 3 ejemplos mêÂ¡sêÂ», êÂ«explica el punto 2êÂ». Cada conversaciêÂ³n es un hilo continuo ê¢â¬â êÂºsalo a tu favor.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-<span class="mr-2">ê°Å¸âÂ¡</span> Consejo prêÂ¡ctico
-        </h3>
-<p class="text-neutral-300">Crea <strong>una conversaciêÂ³n por tema</strong>, como carpetas: una para el trabajo X, otra para el proyecto Y. Mezclar todo en una sola conversaciêÂ³n confunde la ventana de contexto y despuêÂ©s ya no encuentras nada.</p>
-</div>
-</section>
-<!-- TOPICO 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">ê°Å¸Â§Â± Los 3 mitos del rezagado</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Antes de cualquier têÂ©cnica, tenemos que derribar las 3 frases que mantienen inmêÂ³viles a millones de personas. Si alguna de ellas vive en tu cabeza, este tema es el mêÂ¡s importante del mêÂ³dulo.
-      </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">ê¢Åâ El mito</h4>
-<ul class="space-y-4 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span><strong>"Ya es demasiado tarde."</strong> Todo el mundo ya domina esto; me quedêÂ© atrêÂ¡s.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span><strong>"Es cosa de programadores."</strong> Sin saber cêÂ³digo, no llegarêÂ© muy lejos.</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span><strong>"La IA me va a reemplazar."</strong> Aprender es solo aplazar lo inevitable.</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">ê¢Åâ La realidad</h4>
-<ul class="space-y-4 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span>La mayorêÂ­a usa IA <strong>mal</strong> ê¢â¬â colecciona prompts sin mêÂ©todo. Quien construye la base supera a los demêÂ¡s en meses.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span>Las herramientas hablan <strong>portuguêÂ©s</strong>. La habilidad clave es saber pedir con claridad; algo propio de quien comunica, no de quien programa.</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span>A quien reemplazan es a quien ignora la herramienta. <strong>Quien la domina se vuelve mêÂ¡s valioso</strong> ê¢â¬â en cualquier profesiêÂ³n.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center">
-<span class="mr-2">ê°Å¸âÂº</span> La tesis de la pirêÂ¡mide
-        </h3>
-<p class="text-neutral-300">
-<strong>Quien entra por la cima ve complejidad. Quien empieza desde la base entiende la evoluciêÂ³n.</strong> Quien llegêÂ³ "temprano" y saltêÂ³ directamente a los agentes y las automatizaciones tropieza con conceptos que parecen abstractos, porque no viviêÂ³ los fundamentos. TêÂº, al empezar desde la base, construyes el entendimiento en el orden natural. Tu "retraso" es tu ventaja estructural.
-        </p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">Barrera emocional</h4>
-<p class="text-xs text-neutral-400">El miedo paraliza mêÂ¡s que la têÂ©cnica</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">PortuguêÂ©s, no cêÂ³digo</h4>
-<p class="text-xs text-neutral-400">La claridad al hacer un pedido es la habilidad n.êÂº 1</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">Base &gt; prisa</h4>
-<p class="text-xs text-neutral-400">Una base sêÂ³lida supera a un coleccionista de trucos</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">Valor, no amenaza</h4>
-<p class="text-xs text-neutral-400">Dominar la herramienta te hace mêÂ¡s valioso</p>
-</div>
-</div>
-</section>
-<!-- TOPICO 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">ê°Å¸âÂ¬ Primera conversaciêÂ³n guiada ê¢â¬â copia, pega y mira cêÂ³mo sucede</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Basta de teorêÂ­a. Abre la herramienta que elegiste en el tema 3 y <strong class="text-emerald-400">copia los 3 mensajes de abajo, uno a la vez</strong>, en la misma conversaciêÂ³n. VerêÂ¡s, en la prêÂ¡ctica, quêÂ© son un pedido, un refinamiento y un pedido de formato.
-      </p>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<p class="text-xs text-neutral-500 mb-2 font-semibold">MENSAJE 1 ê¢â¬â el pedido (cambia lo que estêÂ¡ entre corchetes)</p>
-<div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 mb-4">
-AyêÂºdame a organizar [UNA TAREA TUYA, ej.: la reuniêÂ³n de equipo del jueves]. Enumera los pasos en orden, del mêÂ¡s importante al menos importante.
-        </div>
-<p class="text-xs text-neutral-500 mb-2 font-semibold">MENSAJE 2 ê¢â¬â el refinamiento (envêÂ­alo despuêÂ©s de la respuesta)</p>
-<div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 mb-4">
-Bien. Ahora hazlo mêÂ¡s corto: solo los 5 pasos esenciales, cada uno con una frase de mêÂ¡ximo 10 palabras.
-        </div>
-<p class="text-xs text-neutral-500 mb-2 font-semibold">MENSAJE 3 ê¢â¬â el formato (envêÂ­alo al final)</p>
-<div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300">
-Perfecto. Transforma eso en una tabla con 3 columnas: Paso, Responsable y Plazo sugerido.
-        </div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center">
-<span class="mr-2">ê°Å¸âÂ</span> Lo que acabas de aprender (sin darte cuenta)
-        </h3>
-<ul class="space-y-2 text-neutral-300">
-<li><strong>Mensaje 1:</strong> una solicitud con una tarea clara + formato (êÂ«enumera en ordenêÂ») ya supera el 80% de las solicitudes promedio.</li>
-<li><strong>Mensaje 2:</strong> la conversaciêÂ³n continêÂºa ê¢â¬â es mêÂ¡s rêÂ¡pido refinar que empezar de nuevo.</li>
-<li><strong>Mensaje 3:</strong> la IA reformatea su propio trabajo cuando se lo pides. Tabla lista = cero retrabajo para ti.</li>
-</ul>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-<span class="mr-2">ê¢Å¡Â¡</span> Atajo para rezagados
-        </h3>
-<p class="text-neutral-300">êÂ¿Sin tiempo para completar el mêÂ³dulo hoy? <strong>Haz solo este tema.</strong> 10 minutos, 3 mensajes, una tarea real tuya resuelta. La primera victoria cambia tu relaciêÂ³n con la herramienta; el resto del mêÂ³dulo puede esperar hasta maêÂ±ana.</p>
-</div>
-</section>
-<!-- TOPICO 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">ê°Å¸âºÂ¡ê¯Â¸Â VerificaciêÂ³n: êÂºsala sin meterte en problemas</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Este es el tema que protege tu reputaciêÂ³n. La IA tiene un defecto conocido e inevitable: <strong class="text-emerald-400">a veces inventa hechos, con total confianza y fluidez</strong>. Esto se llama <strong>alucinaciêÂ³n</strong>. Puede citar una ley que no existe, un estudio que nadie hizo, una estadêÂ­stica que parece perfecta. Y lo hace con el mismo tono seguro de las respuestas correctas.
-      </p>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center">
-<span class="mr-2">ê¢Å¡Â ê¯Â¸Â</span> AtenciêÂ³n: el error no avisa que es un error
-        </h3>
-<p class="text-neutral-300">Una respuesta alucinada no viene con un letrero. EstêÂ¡ bien redactada, es convincente y estêÂ¡ equivocada. Por eso la regla es sencilla e innegociable: <strong>lo que sale al mundo con TU nombre pasa por los 3 chequeos antes.</strong> La responsabilidad por el resultado siempre es tuya: la IA es una herramienta, no una garante.</p>
-</div>
-<div class="space-y-6 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-<span class="text-emerald-400 font-bold">1</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">VerificaciêÂ³n de la FUENTE: êÂ«êÂ¿de dêÂ³nde saliêÂ³ esto?êÂ»</h4>
-<p class="text-neutral-300 text-sm">Nombres, nêÂºmeros, leyes, citas y estadêÂ­sticas: confêÂ­rmalos con una bêÂºsqueda rêÂ¡pida antes de usarlos. Si la IA citêÂ³ un estudio, bêÂºscalo. 30 segundos de bêÂºsqueda evitan semanas de vergêÂ¼enza.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-<span class="text-emerald-400 font-bold">2</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">VerificaciêÂ³n de la FECHA: êÂ«êÂ¿esto sigue siendo cierto?êÂ»</h4>
-<p class="text-neutral-300 text-sm">El modelo aprendiêÂ³ con textos hasta cierta fecha (el êÂ«corte de conocimientoêÂ»). Los precios, las leyes recientes, las versiones de herramientas y las noticias pueden estar desactualizados. Por defecto, desconfêÂ­a cuando se trate de asuntos que cambian rêÂ¡pido.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-<span class="text-emerald-400 font-bold">3</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-<h4 class="font-semibold text-white mb-2">VerificaciêÂ³n del SENTIDO COMêÅ¡N: êÂ«êÂ¿tiene sentido en MI caso?êÂ»</h4>
-<p class="text-neutral-300 text-sm">Conoces a tu cliente, tu êÂ¡rea, tu realidad ê¢â¬â la IA no. Si la respuesta contradice tu experiencia, tu experiencia prevalece. Usa la IA para ampliar tu criterio, nunca para sustituirlo.</p>
-</div>
-</div>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<p class="text-xs text-neutral-500 mb-2 font-semibold">EJERCICIO ê¢â¬â caza una alucinaciêÂ³n a propêÂ³sito (5 min)</p>
-<div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 mb-3">
-Dame 5 datos especêÂ­ficos, con nêÂºmeros y fechas, sobre [UN TEMA QUE DOMINAS ê¢â¬â tu ciudad, tu profesiêÂ³n, tu pasatiempo].
-        </div>
-<p class="text-neutral-300 text-sm">Ahora verifica cada hecho con lo que sabes. êÂ¿Encontraste algo impreciso o inventado? <strong class="text-emerald-400">êÂ¡Excelente! Acabas de vacunar tu confianza.</strong> Nunca mêÂ¡s aceptarêÂ¡s una respuesta de IA sin el reflejo de verificarla.</p>
-</div>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">AlucinaciêÂ³n</h4>
-<p class="text-xs text-neutral-400">Dato inventado con tono seguro</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">3 cheques</h4>
-<p class="text-xs text-neutral-400">êÂ¿Fuente? êÂ¿Fecha? êÂ¿Tiene sentido?</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">Recorte de conocimiento</h4>
-<p class="text-xs text-neutral-400">El modelo se detiene en el tiempo; el mundo no</p>
-</div>
-<div class="bg-dark-800 rounded-lg p-4 border border-dark-600">
-<h4 class="text-emerald-400 font-semibold text-sm mb-1">Responsabilidad</h4>
-<p class="text-xs text-neutral-400">Lo que sale con tu nombre es tuyo</p>
-</div>
-</div>
-</section>
-<!-- TOPICO 7 -->
-<section class="mb-16" id="topico-7">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span>
-<h2 class="text-2xl font-bold">ê°Å¸Å¡Â§ QuêÂ© NO hace bien la IA ê¢â¬â el mapa de sus lêÂ­mites</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Conocer los lêÂ­mites no es pesimismo: es estrategia. <strong class="text-emerald-400">Quien sabe dêÂ³nde tropieza la herramienta, la usa solo donde destaca</strong>, y nunca pasa vergêÂ¼enza.
-      </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">ê¢Åâ Donde tropieza</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span><strong>Hechos muy recientes</strong> ê¢â¬â noticias, precios y leyes de ayer</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span><strong>CêÂ¡lculos largos y precisiêÂ³n numêÂ©rica</strong> ê¢â¬â verifica todos los cêÂ¡lculos importantes</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span><strong>InformaciêÂ³n que no tiene</strong> ê¢â¬â tu cliente, tu hoja de cêÂ¡lculo, tu historial (hasta que têÂº lo proporciones: êÂ¡esa es la capa 3!)</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">ê¢Åâ</span><span><strong>DecisiêÂ³n final con responsabilidad legal/mêÂ©dica/financiera</strong> ê¢â¬â informa, têÂº (o un profesional) decides</span></li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">ê¢Åâ Donde brilla</h4>
-<ul class="space-y-3 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span><strong>Primera versiêÂ³n de cualquier texto</strong> ê¢â¬â del correo electrêÂ³nico al informe</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span><strong>Resumir, explicar y traducir</strong> ê¢â¬â cualquier tema, cualquier nivel</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span><strong>Generar opciones e ideas</strong> ê¢â¬â 10 têÂ­tulos, 5 enfoques, 3 estructuras</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">ê¢Åâ</span><span><strong>Organizar el desorden</strong> ê¢â¬â transformar notas sueltas en estructura</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-<span class="mr-2">ê°Å¸âÂ¡</span> Consejo prêÂ¡ctico
-        </h3>
-<p class="text-neutral-300">Observa algo importante: el lêÂ­mite <strong>"no conoce tu mundo"</strong> tiene soluciêÂ³n ê¢â¬â y la soluciêÂ³n es que proporciones ese mundo. Esto tiene nombre: <strong>IngenierêÂ­a de Contexto</strong>, la capa 3 de la pirêÂ¡mide. La pirêÂ¡mide completa es la respuesta organizada a los lêÂ­mites que acabas de identificar.</p>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center">
-<span class="mr-3">ê°Å¸ÅÂ±</span> Resumen del MêÂ³dulo
-        </h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3">
-<span class="text-emerald-400 mt-1">ê¢Åâ</span>
-<div><strong class="text-white">IA generativa = predicciêÂ³n del lenguaje</strong><span class="text-neutral-400"> ê¢â¬â un asistente que conoce bien el tema, pero nunca ha trabajado en tu empresa; la calidad de lo que produce depende de lo que recibe</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-emerald-400 mt-1">ê¢Åâ</span>
-<div><strong class="text-white">Bastan 4 palabras</strong><span class="text-neutral-400"> ê¢â¬â modelo, prompt, respuesta y ventana de contexto</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-emerald-400 mt-1">ê¢Åâ</span>
-<div><strong class="text-white">Los 3 mitos cayeron</strong><span class="text-neutral-400"> ê¢â¬â no es tarde, no es solo para programadores y dominarla te hace mêÂ¡s valioso</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-emerald-400 mt-1">ê¢Åâ</span>
-<div><strong class="text-white">Primera conversaciêÂ³n realizada</strong><span class="text-neutral-400"> ê¢â¬â solicitud, refinamiento y formato en una tarea real tuya</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-emerald-400 mt-1">ê¢Åâ</span>
-<div><strong class="text-white">Los 3 chequeos se volvieron un reflejo</strong><span class="text-neutral-400"> ê¢â¬â êÂ¿fuente? êÂ¿fecha? êÂ¿tiene sentido? Nada sale con tu nombre sin pasar por esos controles</span></div>
-</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-6">
-<h3 class="font-semibold text-emerald-400 mb-2">ê°Å¸âÂ¦ Entregable de este mêÂ³dulo:</h3>
-<p class="text-neutral-300 text-sm">1) La captura de pantalla del antes y el despuêÂ©s de tu primera conversaciêÂ³n guiada (mensaje 1 frente a tabla final). 2) El resultado de la bêÂºsqueda de alucinaciones: quêÂ© dato verificaste y quêÂ© descubriste. Guarda ambos: son el punto de partida de tu recorrido.</p>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Siguiente MêÂ³dulo:</h3>
-<p class="text-neutral-300">1.1 ê¢â¬â AnatomêÂ­a de un buen prompt: el caso del correo electrêÂ³nico difêÂ­cil en 4 versiones</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">
-            ê¢â Â Volver a la ruta
-          </a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-1.html">
-            Siguiente MêÂ³dulo ê¢â â
-          </a>
-</div>
-</div>
-</section>
-</main>
-<!-- FOOTER -->
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>IngenierêÂ­a de Conocimiento de la IA ê¢â¬â PirêÂ¡mide de la Inteligencia Aplicada êÂ· 2026</p>
-<p class="mt-2">Un curso <a class="text-sky-400 hover:text-sky-300 font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<!-- SCRIPTS -->
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .hover\:bg-emerald-500\/30:hover{background-color:rgba(5,150,105,.18)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.06)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6C67BD}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .hover\:text-rose-400:hover{color:#9f1239}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(225,29,72,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.06)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.06)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6C67BD}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697B93}html:not(.dark) .text-yellow-400{color:#6C67BD}html:not(.dark) .hover\:text-sky-300:hover{color:#697B93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6C67BD}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-aiengenharia/curso/trilha1/modulo-1-0.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-aiengenharia/en/curso/trilha1/modulo-1-0.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-aiengenharia/es/curso/trilha1/modulo-1-0.html" hreflang="es" rel="alternate"></head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha1/modulo-1-0.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-0.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-0.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🔺</span> <span class="font-bold text-lg hidden sm:inline">Pirámide de la IA</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/arckhe-aiengenharia" target="_blank">ARCKHÉ AI</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Prompt</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Intención</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Contexto</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Aprovechamiento</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Arquitectura</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" href="../trilha6/index.html"> <span class="sm:hidden">T6</span><span class="hidden sm:inline">Evolución</span> </a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"> <path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Inicio</a> <span>/</span> <a class="hover:text-emerald-400" href="index.html">Ruta 1</a> <span>/</span> <span class="text-emerald-400">Módulo 1.0</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4"> MÓDULO 1.0 </span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🌱 Base Cero — para quienes recién empiezan</h1> <p class="text-lg text-neutral-400 max-w-3xl"> ¿Nunca usaste IA, o la usaste una vez y te rendiste? Este módulo es para ti. Sin jerga, sin prisa, sin vergüenza: en 40 minutos entiendes qué es la herramienta, derribas los 3 mitos que te frenan y tienes tu primera conversación que funciona — sabiendo verificar lo que recibes. </p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-emerald-400">7</div> <div class="text-xs text-neutral-400">Temas</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-emerald-400">40</div> <div class="text-xs text-neutral-400">Minutos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-emerald-400">Básico</div> <div class="text-xs text-neutral-400">Nivel</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-emerald-400">Práctica</div> <div class="text-xs text-neutral-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🤖 Qué es la IA generativa — en 1 frase honesta</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Empecemos sin exageraciones ni alarmismo. <strong class="text-emerald-400">La IA generativa es un programa que aprendió patrones de miles de millones de textos y usa esos patrones para generar respuestas nuevas a lo que le pides.</strong> Solo eso. No es un robot consciente, no te lee la mente, no «sabe» las cosas como tú las sabes: predice, con altísima sofisticación, qué texto tiene sentido que venga a continuación. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"> <span class="mr-2">🎓</span> La analogía que lo desbloquea todo </h3> <p class="text-neutral-300 mb-4"> Piensa en un <strong>asistente recién contratado, absurdamente bien informado, que nunca ha trabajado en TU empresa</strong>. Ha leído prácticamente todo lo que existe, pero no conoce a tu cliente, tu producto ni tu tono. Si le das instrucciones vagas, te entrega algo genérico. Si te explicas bien, te sorprende. </p> <p class="text-neutral-300"> Toda la Pirámide de la IA nace de esta constatación: <strong class="text-emerald-400">la calidad de lo que sale depende de la calidad de lo que entra</strong>. No necesitas entender las matemáticas que hay detrás: necesitas aprender a dar buenas instrucciones. </p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Lo que la IA NO es</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Una mente consciente que "entiende" como un ser humano</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Un oráculo infalible — se equivoca con seguridad</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Un sustituto de tu responsabilidad profesional</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Algo que solo un programador puede usar</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Lo que la IA ES</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Un generador de textos, ideas y estructuras bajo demanda</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Un acelerador brutal para los borradores y las primeras versiones</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Un compañero de conversación que mejora con instrucciones claras</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Una habilidad que se aprende, a cualquier edad</span></li> </ul> </div> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Estándares</h4> <p class="text-xs text-neutral-400">La IA aprendió patrones de miles de millones de textos</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Predicción</h4> <p class="text-xs text-neutral-400">Genera el texto más probable, no la "verdad"</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Entrada → Salida</h4> <p class="text-xs text-neutral-400">Buen pedido, buena respuesta. Pedido vago, respuesta vaga</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Habilidad</h4> <p class="text-xs text-neutral-400">Usar bien se puede aprender: es lo que enseña este curso</p> </div> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🔤 Vocabulario mínimo — las 4 palabras que bastan</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> No necesitas memorizar 50 términos técnicos. Necesitas <strong class="text-emerald-400">cuatro</strong>. Con ellos, puedes leer cualquier tutorial, ver cualquier video y entender cualquier conversación sobre IA sin sentirte excluido. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-2">🧠 Modelo</h4> <p class="text-sm text-neutral-300">El "cerebro" entrenado: GPT, Claude, Gemini. Cada modelo tiene una personalidad y fortalezas diferentes, pero todos obedecen las mismas reglas para hacer una buena solicitud.</p> </div> <div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-2">✍️ Prompt</h4> <p class="text-sm text-neutral-300">Tu pedido: el mensaje que envías. Es la palabra más importante de este curso: toda la capa 1 de la pirámide trata sobre escribir mejores prompts.</p> </div> <div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-2">💬 Respuesta</h4> <p class="text-sm text-neutral-300">Lo que devuelve el modelo. No es un veredicto final: es un borrador que puedes perfeccionar pidiendo ajustes; la conversación continúa.</p> </div> <div class="bg-dark-800 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-2">🪟 Ventana de contexto</h4> <p class="text-sm text-neutral-300">La «memoria» de la conversación actual: todo lo que se ha dicho hasta ahora. Cuando la conversación se alarga demasiado, se empieza a olvidar el inicio. Conversación nueva = memoria en cero.</p> </div> </div> <div class="rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6 overflow-hidden"> <svg aria-label="La ventana de contexto es una caja que contiene las instrucciones, el historial de la conversación y tu pedido actual: todo lo que el modelo ve para generar la respuesta" class="w-full h-auto" role="img" viewbox="0 0 1000 280"> <defs> <lineargradient id="m10-grad" x1="0" x2="1" y1="0" y2="1"> <stop offset="0" stop-color="#34d399"></stop><stop offset="1" stop-color="#10b981"></stop> </lineargradient> <filter height="180%" id="m10-glow" width="180%" x="-40%" y="-40%"> <fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge> </filter> <pattern height="32" id="m10-grid" patternunits="userSpaceOnUse" width="32"> <circle cx="1.3" cy="1.3" fill="#10b981" opacity="0.12" r="1.3"></circle> </pattern> <marker id="m10-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker> </defs> <rect fill="url(#m10-grid)" height="280" width="1000" x="0" y="0"></rect> <g filter="url(#m10-glow)"><rect fill="#0e2018" height="200" rx="16" stroke="url(#m10-grad)" stroke-width="2.5" width="540" x="60" y="40"></rect></g> <text fill="#34d399" font-family="Inter,sans-serif" font-size="17" font-weight="600" text-anchor="middle" x="330" y="74">Ventana de contexto</text> <text fill="#a7e8cd" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="330" y="94">todo lo que el modelo ve ahora</text> <g font-family="Inter,sans-serif" font-size="13" font-weight="600"> <rect fill="#0e1b26" height="92" rx="10" stroke="#697B93" stroke-width="2" width="146" x="92" y="116"></rect> <text fill="#bfe6ff" text-anchor="middle" x="165" y="158">Instrucciones</text> <text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="165" y="178">quién debe ser la IA</text> <rect fill="#0e1b26" height="92" rx="10" stroke="#697B93" stroke-width="2" width="146" x="256" y="116"></rect> <text fill="#bfe6ff" text-anchor="middle" x="329" y="158">Historial</text> <text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="329" y="178">la conversación hasta aquí</text> <rect fill="#0e1b26" height="92" rx="10" stroke="#697B93" stroke-width="2" width="146" x="420" y="116"></rect> <text fill="#bfe6ff" text-anchor="middle" x="493" y="158">Tu pedido</text> <text fill="#9ad6ff" font-size="11" font-weight="400" text-anchor="middle" x="493" y="178">el prompt actual</text> </g> <path d="M600,140 L760,140" fill="none" marker-end="url(#m10-ah)" opacity="0.65" stroke="#34d399" stroke-width="2"></path> <rect fill="#0e2018" height="72" rx="14" stroke="#34d399" stroke-width="2" width="190" x="760" y="104"></rect> <text fill="#34d399" font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="855" y="134">Respuesta</text> <text fill="#a7e8cd" font-family="Inter,sans-serif" font-size="12" text-anchor="middle" x="855" y="156">generada a partir de lo que está en la ventana</text> </svg> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">💡</span> Consejo práctico </h3> <p class="text-neutral-300">Cuando la IA "olvide" algo que dijiste al principio de una conversación larga, no discutas con ella — <strong>recuerda en 1 frase</strong> ("recuerda: el público es principiante y el tono es informal"). Acabas de volver a colocar la información en la ventana de contexto. Este gesto sencillo resuelve el 90% de las "amnesias".</p> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🖱️ Cómo abrir y conversar — los pasos exactos</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> La mayor barrera para quien llega tarde no es intelectual, sino práctica. <strong class="text-emerald-400">"¿Dónde hago clic?"</strong> Este es el camino a las 3 herramientas más usadas. Todas tienen una versión gratuita suficiente para este curso completo. </p> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"> <span class="text-emerald-400 font-bold">1</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Elige UNA herramienta (no las tres)</h4> <p class="text-sm text-neutral-400 mb-3">chatgpt.com · claude.ai · gemini.google.com</p> <p class="text-neutral-300 text-sm">Cualquiera sirve. La diferencia entre ellas es menor que la diferencia entre una buena solicitud y una mala. Elegir demasiado es postergar: toma la primera que se abra.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"> <span class="text-emerald-400 font-bold">2</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Crea una cuenta gratuita y encuentra el campo de texto</h4> <p class="text-sm text-neutral-400 mb-3">Correo electrónico o cuenta de Google · 2 minutos</p> <p class="text-neutral-300 text-sm">Al entrar, verás un campo de texto en la parte inferior de la pantalla, igual que en WhatsApp. Ahí sucede todo. Escribe, presiona Enter y la respuesta aparece arriba.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"> <span class="text-emerald-400 font-bold">3</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Continúa la conversación — no empieces de nuevo</h4> <p class="text-sm text-neutral-400 mb-3">El hábito que distingue al principiante del usuario fluido</p> <p class="text-neutral-300 text-sm">¿La respuesta llegó incompleta? <strong>Responde en la misma conversación</strong>: «ahora acórtalo», «da 3 ejemplos más», «explica el punto 2». Cada conversación es un hilo continuo — úsalo a tu favor.</p> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">💡</span> Consejo práctico </h3> <p class="text-neutral-300">Crea <strong>una conversación por tema</strong>, como carpetas: una para el trabajo X, otra para el proyecto Y. Mezclar todo en una sola conversación confunde la ventana de contexto y después ya no encuentras nada.</p> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🧱 Los 3 mitos del rezagado</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Antes de cualquier técnica, tenemos que derribar las 3 frases que mantienen inmóviles a millones de personas. Si alguna de ellas vive en tu cabeza, este tema es el más importante del módulo. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ El mito</h4> <ul class="space-y-4 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>"Ya es demasiado tarde."</strong> Todo el mundo ya domina esto; me quedé atrás.</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>"Es cosa de programadores."</strong> Sin saber código, no llegaré muy lejos.</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>"La IA me va a reemplazar."</strong> Aprender es solo aplazar lo inevitable.</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ La realidad</h4> <ul class="space-y-4 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>La mayoría usa IA <strong>mal</strong> — colecciona prompts sin método. Quien construye la base supera a los demás en meses.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Las herramientas hablan <strong>portugués</strong>. La habilidad clave es saber pedir con claridad; algo propio de quien comunica, no de quien programa.</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>A quien reemplazan es a quien ignora la herramienta. <strong>Quien la domina se vuelve más valioso</strong> — en cualquier profesión.</span></li> </ul> </div> </div> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-3 flex items-center"> <span class="mr-2">🔺</span> La tesis de la pirámide </h3> <p class="text-neutral-300"> <strong>Quien entra por la cima ve complejidad. Quien empieza desde la base entiende la evolución.</strong> Quien llegó "temprano" y saltó directamente a los agentes y las automatizaciones tropieza con conceptos que parecen abstractos, porque no vivió los fundamentos. Tú, al empezar desde la base, construyes el entendimiento en el orden natural. Tu "retraso" es tu ventaja estructural. </p> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Barrera emocional</h4> <p class="text-xs text-neutral-400">El miedo paraliza más que la técnica</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Portugués, no código</h4> <p class="text-xs text-neutral-400">La claridad al hacer un pedido es la habilidad n.º 1</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Base &gt; prisa</h4> <p class="text-xs text-neutral-400">Una base sólida supera a un coleccionista de trucos</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Valor, no amenaza</h4> <p class="text-xs text-neutral-400">Dominar la herramienta te hace más valioso</p> </div> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">💬 Primera conversación guiada — copia, pega y mira cómo sucede</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Basta de teoría. Abre la herramienta que elegiste en el tema 3 y <strong class="text-emerald-400">copia los 3 mensajes de abajo, uno a la vez</strong>, en la misma conversación. Verás, en la práctica, qué son un pedido, un refinamiento y un pedido de formato. </p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <p class="text-xs text-neutral-500 mb-2 font-semibold">MENSAJE 1 — el pedido (cambia lo que está entre corchetes)</p> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 mb-4"> Ayúdame a organizar [UNA TAREA TUYA, ej.: la reunión de equipo del jueves]. Enumera los pasos en orden, del más importante al menos importante. </div> <p class="text-xs text-neutral-500 mb-2 font-semibold">MENSAJE 2 — el refinamiento (envíalo después de la respuesta)</p> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 mb-4"> Bien. Ahora hazlo más corto: solo los 5 pasos esenciales, cada uno con una frase de máximo 10 palabras. </div> <p class="text-xs text-neutral-500 mb-2 font-semibold">MENSAJE 3 — el formato (envíalo al final)</p> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300"> Perfecto. Transforma eso en una tabla con 3 columnas: Paso, Responsable y Plazo sugerido. </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"> <span class="mr-2">🔍</span> Lo que acabas de aprender (sin darte cuenta) </h3> <ul class="space-y-2 text-neutral-300"> <li><strong>Mensaje 1:</strong> una solicitud con una tarea clara + formato («enumera en orden») ya supera el 80% de las solicitudes promedio.</li> <li><strong>Mensaje 2:</strong> la conversación continúa — es más rápido refinar que empezar de nuevo.</li> <li><strong>Mensaje 3:</strong> la IA reformatea su propio trabajo cuando se lo pides. Tabla lista = cero retrabajo para ti.</li> </ul> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">⚡</span> Atajo para rezagados </h3> <p class="text-neutral-300">¿Sin tiempo para completar el módulo hoy? <strong>Haz solo este tema.</strong> 10 minutos, 3 mensajes, una tarea real tuya resuelta. La primera victoria cambia tu relación con la herramienta; el resto del módulo puede esperar hasta mañana.</p> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🛡️ Verificación: úsala sin meterte en problemas</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Este es el tema que protege tu reputación. La IA tiene un defecto conocido e inevitable: <strong class="text-emerald-400">a veces inventa hechos, con total confianza y fluidez</strong>. Esto se llama <strong>alucinación</strong>. Puede citar una ley que no existe, un estudio que nadie hizo, una estadística que parece perfecta. Y lo hace con el mismo tono seguro de las respuestas correctas. </p> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-red-400 mb-3 flex items-center"> <span class="mr-2">⚠️</span> Atención: el error no avisa que es un error </h3> <p class="text-neutral-300">Una respuesta alucinada no viene con un letrero. Está bien redactada, es convincente y está equivocada. Por eso la regla es sencilla e innegociable: <strong>lo que sale al mundo con TU nombre pasa por los 3 chequeos antes.</strong> La responsabilidad por el resultado siempre es tuya: la IA es una herramienta, no una garante.</p> </div> <div class="space-y-6 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"> <span class="text-emerald-400 font-bold">1</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Verificación de la FUENTE: «¿de dónde salió esto?»</h4> <p class="text-neutral-300 text-sm">Nombres, números, leyes, citas y estadísticas: confírmalos con una búsqueda rápida antes de usarlos. Si la IA citó un estudio, búscalo. 30 segundos de búsqueda evitan semanas de vergüenza.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"> <span class="text-emerald-400 font-bold">2</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Verificación de la FECHA: «¿esto sigue siendo cierto?»</h4> <p class="text-neutral-300 text-sm">El modelo aprendió con textos hasta cierta fecha (el «corte de conocimiento»). Los precios, las leyes recientes, las versiones de herramientas y las noticias pueden estar desactualizados. Por defecto, desconfía cuando se trate de asuntos que cambian rápido.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center"> <span class="text-emerald-400 font-bold">3</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Verificación del SENTIDO COMÚN: «¿tiene sentido en MI caso?»</h4> <p class="text-neutral-300 text-sm">Conoces a tu cliente, tu área, tu realidad — la IA no. Si la respuesta contradice tu experiencia, tu experiencia prevalece. Usa la IA para ampliar tu criterio, nunca para sustituirlo.</p> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <p class="text-xs text-neutral-500 mb-2 font-semibold">EJERCICIO — caza una alucinación a propósito (5 min)</p> <div class="bg-dark-900 rounded-lg p-4 font-mono text-sm text-neutral-300 mb-3"> Dame 5 datos específicos, con números y fechas, sobre [UN TEMA QUE DOMINAS — tu ciudad, tu profesión, tu pasatiempo]. </div> <p class="text-neutral-300 text-sm">Ahora verifica cada hecho con lo que sabes. ¿Encontraste algo impreciso o inventado? <strong class="text-emerald-400">¡Excelente! Acabas de vacunar tu confianza.</strong> Nunca más aceptarás una respuesta de IA sin el reflejo de verificarla.</p> </div> <div class="grid grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Alucinación</h4> <p class="text-xs text-neutral-400">Dato inventado con tono seguro</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">3 cheques</h4> <p class="text-xs text-neutral-400">¿Fuente? ¿Fecha? ¿Tiene sentido?</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Recorte de conocimiento</h4> <p class="text-xs text-neutral-400">El modelo se detiene en el tiempo; el mundo no</p> </div> <div class="bg-dark-800 rounded-lg p-4 border border-dark-600"> <h4 class="text-emerald-400 font-semibold text-sm mb-1">Responsabilidad</h4> <p class="text-xs text-neutral-400">Lo que sale con tu nombre es tuyo</p> </div> </div> </section> <section class="mb-16" id="topico-7"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">7</span> <h2 class="text-2xl font-bold">🚧 Qué NO hace bien la IA — el mapa de sus límites</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Conocer los límites no es pesimismo: es estrategia. <strong class="text-emerald-400">Quien sabe dónde tropieza la herramienta, la usa solo donde destaca</strong>, y nunca pasa vergüenza. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Donde tropieza</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>Hechos muy recientes</strong> — noticias, precios y leyes de ayer</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>Cálculos largos y precisión numérica</strong> — verifica todos los cálculos importantes</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>Información que no tiene</strong> — tu cliente, tu hoja de cálculo, tu historial (hasta que tú lo proporciones: ¡esa es la capa 3!)</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span><strong>Decisión final con responsabilidad legal/médica/financiera</strong> — informa, tú (o un profesional) decides</span></li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Donde brilla</h4> <ul class="space-y-3 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Primera versión de cualquier texto</strong> — del correo electrónico al informe</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Resumir, explicar y traducir</strong> — cualquier tema, cualquier nivel</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Generar opciones e ideas</strong> — 10 títulos, 5 enfoques, 3 estructuras</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span><strong>Organizar el desorden</strong> — transformar notas sueltas en estructura</span></li> </ul> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">💡</span> Consejo práctico </h3> <p class="text-neutral-300">Observa algo importante: el límite <strong>"no conoce tu mundo"</strong> tiene solución — y la solución es que proporciones ese mundo. Esto tiene nombre: <strong>Ingeniería de Contexto</strong>, la capa 3 de la pirámide. La pirámide completa es la respuesta organizada a los límites que acabas de identificar.</p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"> <span class="mr-3">🌱</span> Resumen del Módulo </h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">IA generativa = predicción del lenguaje</strong><span class="text-neutral-400"> — un asistente que conoce bien el tema, pero nunca ha trabajado en tu empresa; la calidad de lo que produce depende de lo que recibe</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Bastan 4 palabras</strong><span class="text-neutral-400"> — modelo, prompt, respuesta y ventana de contexto</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Los 3 mitos cayeron</strong><span class="text-neutral-400"> — no es tarde, no es solo para programadores y dominarla te hace más valioso</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Primera conversación realizada</strong><span class="text-neutral-400"> — solicitud, refinamiento y formato en una tarea real tuya</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-emerald-400 mt-1">✓</span> <div><strong class="text-white">Los 3 chequeos se volvieron un reflejo</strong><span class="text-neutral-400"> — ¿fuente? ¿fecha? ¿tiene sentido? Nada sale con tu nombre sin pasar por esos controles</span></div> </div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-6"> <h3 class="font-semibold text-emerald-400 mb-2">📦 Entregable de este módulo:</h3> <p class="text-neutral-300 text-sm">1) La captura de pantalla del antes y el después de tu primera conversación guiada (mensaje 1 frente a tabla final). 2) El resultado de la búsqueda de alucinaciones: qué dato verificaste y qué descubriste. Guarda ambos: son el punto de partida de tu recorrido.</p> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Siguiente Módulo:</h3> <p class="text-neutral-300">1.1 — Anatomía de un buen prompt: el caso del correo electrónico difícil en 4 versiones</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html"> ← Volver a la ruta </a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-1.html"> Siguiente Módulo → </a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Ingeniería de Conocimiento de la IA — Pirámide de la Inteligencia Aplicada · 2026</p> <p class="mt-2">Un curso <a class="text-sky-400 hover:text-sky-300 font-medium" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/arckhe-aiengenharia" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -644,7 +55,45 @@ Dame 5 datos especêÂ­ficos, con nêÂºmeros y fechas, sobre [UN TEMA QUE
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

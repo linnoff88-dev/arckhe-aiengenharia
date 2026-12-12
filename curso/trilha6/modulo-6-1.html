@@ -1,652 +1,46 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>MêÂ³dulo 6.1 ê¢â¬â O ciclo que aprende | Trilha 6 | PirêÂ¢mide da IA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 6.1 — O ciclo que aprende | Trilha 6 | Pirâmide da IA</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            primary: '#FACC15',
+            primary: '#6C67BD',
             dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
           }
         }
       }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    /* Light mode overrides */
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-
-    html:not(.dark) .text-rose-400 { color: #9f1239; }
-    html:not(.dark) .bg-rose-500\/20 { background-color: rgba(225, 29, 72, 0.12); }
-    html:not(.dark) .bg-rose-500\/10 { background-color: rgba(225, 29, 72, 0.08); }
-    html:not(.dark) .border-rose-500\/30 { border-color: rgba(225, 29, 72, 0.25); }
-    html:not(.dark) .hover\:bg-rose-500\/30:hover { background-color: rgba(225, 29, 72, 0.18); }
-    html:not(.dark) .bg-rose-900\/20 { background-color: rgba(225, 29, 72, 0.06); }
-    html:not(.dark) .hover\:text-rose-400:hover { color: #9f1239; }
-    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(225, 29, 72, 0.08); }
-    html:not(.dark) .group:hover .group-hover\:text-rose-400 { color: #9f1239; }
-    html:not(.dark) .hover\:border-rose-500\/30:hover { border-color: rgba(225, 29, 72, 0.25); }
-
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5, 150, 105, 0.08); }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37, 99, 235, 0.08); }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124, 58, 237, 0.08); }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #92400e; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13, 148, 136, 0.08); }
-
-    html:not(.dark) .text-blue-400 { color: #2563eb; }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(37, 99, 235, 0.06); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(37, 99, 235, 0.25); }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185, 28, 28, 0.06); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185, 28, 28, 0.25); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(5, 150, 105, 0.06); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5, 150, 105, 0.25); }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #a16207; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
-    html:not(.dark) .border-primary\/30 { border-color: rgba(161, 98, 7, 0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
-    html:not(.dark) .text-yellow-400 { color: #a16207; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/curso/trilha6/"/><link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/en/curso/trilha6/"/><link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/es/curso/trilha6/"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-6-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha6/modulo-6-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha6/modulo-6-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<!-- NAVIGATION -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">ê°Å¸âÂº</span>
-<span class="font-bold text-lg hidden sm:inline">PirêÂ¢mide da IA</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1 sm:space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html">
-<span class="sm:hidden">T1</span><span class="hidden sm:inline">Prompt</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html">
-<span class="sm:hidden">T2</span><span class="hidden sm:inline">IntenêÂ§êÂ£o</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html">
-<span class="sm:hidden">T3</span><span class="hidden sm:inline">Contexto</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html">
-<span class="sm:hidden">T4</span><span class="hidden sm:inline">Aproveitamento</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html">
-<span class="sm:hidden">T5</span><span class="hidden sm:inline">Arquitetura</span>
-</a>
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="index.html">
-<span class="sm:hidden">T6</span><span class="hidden sm:inline">EvoluêÂ§êÂ£o</span>
-</a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20">
-<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-</svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20">
-<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<!-- BREADCRUMB -->
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-rose-400" href="../../index.html">Inicio</a>
-<span>/</span>
-<a class="hover:text-rose-400" href="index.html">Trilha 6</a>
-<span>/</span>
-<span class="text-rose-400">Modulo 6.1</span>
-</div>
-</nav>
-<!-- HEADER -->
-<header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-10 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4">
-        MODULO 6.1
-      </span>
-<h1 class="text-2xl sm:text-3xl font-bold mb-3">ê°Å¸âÂ O ciclo que aprende</h1>
-<p class="text-neutral-400 max-w-3xl">VocêÂª chegou atêÂ© aqui porque aprendeu a montar o sistema. Agora vem a camada que separa quem cresce de quem estagna: fechar o loop. Cada resultado êÂ© uma aula ê¢â¬â se vocêÂª souber extrair o porquêÂª.</p>
-<div class="grid grid-cols-4 gap-3 mt-6 max-w-xl">
-<div class="bg-dark-800/50 rounded-lg p-2 border border-dark-600 text-center">
-<div class="text-lg font-bold text-rose-400">7</div>
-<div class="text-xs text-neutral-400">TêÂ³picos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-2 border border-dark-600 text-center">
-<div class="text-lg font-bold text-rose-400">~50</div>
-<div class="text-xs text-neutral-400">Minutos</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-2 border border-dark-600 text-center">
-<div class="text-lg font-bold text-rose-400">AvanêÂ§ado</div>
-<div class="text-xs text-neutral-400">NêÂ­vel</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-2 border border-dark-600 text-center">
-<div class="text-lg font-bold text-rose-400">PrêÂ¡tica</div>
-<div class="text-xs text-neutral-400">Tipo</div>
-</div>
-</div>
-</div>
-</header>
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- TêâPICO 1: Comemorar nêÂ£o basta -->
-<section class="mb-12" id="topico-1">
-<div class="flex items-start space-x-4 mb-6">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-lg">1</span>
-</div>
-<div>
-<h2 class="text-2xl font-bold">Comemorar nêÂ£o basta ê¢â¬â extrair o porquêÂª</h2>
-<p class="text-neutral-400 mt-1">O vêÂ­deo bombou. O canal seguiu igual. Seis meses depois ninguêÂ©m sabe replicar.</p>
-</div>
-</div>
-<!-- Caso êÂ¢ncora -->
-<div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6">
-<h3 class="font-semibold text-rose-400 mb-3">ê°Å¸Å½Â¬ O caso que define esta trilha</h3>
-<p class="text-neutral-300 mb-3">Um criador de conteêÂºdo publica um vêÂ­deo que faz 50êâ a mêÂ©dia do canal. ReaêÂ§êÂ£o natural: comemora, agradece nos comentêÂ¡rios, passa para o prêÂ³ximo. Seis meses depois, o canal estêÂ¡ na mêÂ©dia de sempre ê¢â¬â e ninguêÂ©m consegue explicar por que aquele vêÂ­deo explodiu.</p>
-<p class="text-neutral-300">O sistema estava rodando. NêÂ£o estava evoluindo. A diferenêÂ§a: <strong class="text-rose-400">faltou o ciclo que transforma resultado em aprendizado.</strong></p>
-</div>
-<!-- Grid fazer/nêÂ£o fazer -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5">
-<h4 class="font-semibold text-red-400 mb-3">ê¢Åâ Sistema sêÂ³ rodando</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>ê¢â¬Â¢ Celebra o resultado, segue em frente</li>
-<li>ê¢â¬Â¢ NêÂ£o anota o que foi diferente</li>
-<li>ê¢â¬Â¢ Atribui o sucesso êÂ  sorte ou ao algoritmo</li>
-<li>ê¢â¬Â¢ PrêÂ³ximo ciclo comeêÂ§a do zero</li>
-<li>ê¢â¬Â¢ Em 6 meses: mesma mêÂ©dia de antes</li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5">
-<h4 class="font-semibold text-emerald-400 mb-3">ê¢Åâ Sistema evoluindo</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>ê¢â¬Â¢ Celebra 5 minutos, analisa 30</li>
-<li>ê¢â¬Â¢ Documenta as variêÂ¡veis que diferiram</li>
-<li>ê¢â¬Â¢ Identifica o fator replicêÂ¡vel</li>
-<li>ê¢â¬Â¢ Atualiza o playbook antes do prêÂ³ximo ciclo</li>
-<li>ê¢â¬Â¢ Em 6 meses: nova mêÂ©dia 3ê¢â¬â5êâ acima</li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<h4 class="font-semibold text-primary mb-2">ê°Å¸âÂ¡ Conceitos-chave</h4>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Ciclo aberto</span><p class="text-neutral-400 text-xs mt-1">resultado sem extraêÂ§êÂ£o</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Ciclo fechado</span><p class="text-neutral-400 text-xs mt-1">resultado ê¢â â aprendizado</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">AnêÂ¡lise</span><p class="text-neutral-400 text-xs mt-1">extraêÂ§êÂ£o deliberada</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Artefato</span><p class="text-neutral-400 text-xs mt-1">aprendizado registrado</p></div>
-</div>
-</div>
-</section>
-<!-- TêâPICO 2: As 8 perguntas pêÂ³s-resultado ê¢â¬â TIMELINE -->
-<section class="mb-12" id="topico-2">
-<div class="flex items-start space-x-4 mb-6">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-lg">2</span>
-</div>
-<div>
-<h2 class="text-2xl font-bold">As 8 perguntas pêÂ³s-resultado</h2>
-<p class="text-neutral-400 mt-1">O protocolo que transforma qualquer resultado em dado acionêÂ¡vel.</p>
-</div>
-</div>
-<p class="text-neutral-300 mb-6">Aplique apêÂ³s qualquer resultado relevante ê¢â¬â positivo ou negativo. SêÂ£o 30 minutos que valem mais do que o prêÂ³ximo projeto inteiro.</p>
-<!-- Protocolo box mono -->
-<div class="bg-dark-800 border border-rose-500/30 rounded-xl p-6 mb-6 font-mono text-sm">
-<div class="text-rose-400 font-bold mb-4 text-base font-sans">ê°Å¸ââ¹ Protocolo pêÂ³s-resultado ê¢â¬â Kit T6</div>
-<div class="space-y-3">
-<div class="flex items-start space-x-3">
-<span class="text-rose-400 font-bold w-5 flex-shrink-0">1.</span>
-<div><span class="text-neutral-200">TEMA:</span> <span class="text-neutral-400">o assunto real que ressoou (vs. o que vocêÂª achava que ia ressoar)</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-rose-400 font-bold w-5 flex-shrink-0">2.</span>
-<div><span class="text-neutral-200">TêÂTULO:</span> <span class="text-neutral-400">qual palavra ou estrutura de têÂ­tulo fez diferenêÂ§a</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-rose-400 font-bold w-5 flex-shrink-0">3.</span>
-<div><span class="text-neutral-200">IMAGEM:</span> <span class="text-neutral-400">thumbnail/visual ê¢â¬â o que foi diferente</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-rose-400 font-bold w-5 flex-shrink-0">4.</span>
-<div><span class="text-neutral-200">PROMESSA:</span> <span class="text-neutral-400">qual dor/desejo especêÂ­fico foi ativado na abertura</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-rose-400 font-bold w-5 flex-shrink-0">5.</span>
-<div><span class="text-neutral-200">ESTRUTURA:</span> <span class="text-neutral-400">como o conteêÂºdo foi organizado (lista, histêÂ³ria, comparaêÂ§êÂ£o)</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-rose-400 font-bold w-5 flex-shrink-0">6.</span>
-<div><span class="text-neutral-200">COMENTêÂRIOS:</span> <span class="text-neutral-400">as 3 palavras mais repetidas nos comentêÂ¡rios positivos</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-rose-400 font-bold w-5 flex-shrink-0">7.</span>
-<div><span class="text-neutral-200">REPETIR:</span> <span class="text-neutral-400">qual elemento êÂ© replicêÂ¡vel no prêÂ³ximo ciclo? (anote exatamente)</span></div>
-</div>
-<div class="flex items-start space-x-3">
-<span class="text-rose-400 font-bold w-5 flex-shrink-0">8.</span>
-<div><span class="text-neutral-200">AJUSTAR:</span> <span class="text-neutral-400">o que NêÆO repetir ê¢â¬â o que parece bom mas nêÂ£o foi o fator</span></div>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<h4 class="font-semibold text-primary mb-2">ê°Å¸âÂ¡ Conceitos-chave</h4>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Protocolo fixo</span><p class="text-neutral-400 text-xs mt-1">elimina seletividade</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">8 variêÂ¡veis</span><p class="text-neutral-400 text-xs mt-1">cobertura sistemêÂ¡tica</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Fator replicêÂ¡vel</span><p class="text-neutral-400 text-xs mt-1">o que muda o prêÂ³ximo</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">30 min</span><p class="text-neutral-400 text-xs mt-1">tempo mêÂ­nimo viêÂ¡vel</p></div>
-</div>
-</div>
-</section>
-<!-- TêâPICO 3: Feedback como combustêÂ­vel -->
-<section class="mb-12" id="topico-3">
-<div class="flex items-start space-x-4 mb-6">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-lg">3</span>
-</div>
-<div>
-<h2 class="text-2xl font-bold">Feedback como combustêÂ­vel</h2>
-<p class="text-neutral-400 mt-1">TrêÂªs fontes que a maioria ignora ê¢â¬â e que contêÂªm o sinal mais honesto do sistema.</p>
-</div>
-</div>
-<!-- SVG inline ê¢â¬â 3 fontes de feedback -->
-<div class="rounded-xl border border-rose-500/30 bg-dark-900/40 p-3 mb-6 overflow-hidden">
-<svg aria-label="TrêÂªs fontes de feedback ê¢â¬â Cliente, Dados e Erro ê¢â¬â convergem no Sistema de EvoluêÂ§êÂ£o" class="w-full h-auto" role="img" viewbox="0 0 900 180">
-<defs>
-<lineargradient id="m61-grad" x1="0" x2="1" y1="0" y2="1">
-<stop offset="0" stop-color="#fb7185"></stop><stop offset="1" stop-color="#f43f5e"></stop>
-</lineargradient>
-<filter height="180%" id="m61-glow" width="180%" x="-40%" y="-40%">
-<fegaussianblur result="b" stddeviation="1.5"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge>
-</filter>
-<pattern height="28" id="m61-grid" patternunits="userSpaceOnUse" width="28">
-<circle cx="1.2" cy="1.2" fill="#f43f5e" opacity="0.09" r="1.2"></circle>
-</pattern>
-<marker id="m61-ah" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#fb7185"></path></marker>
-<marker id="m61-ahc" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#38bdf8"></path></marker>
-</defs>
-<rect fill="url(#m61-grid)" height="180" width="900" x="0" y="0"></rect>
-<!-- Fonte 1: Cliente -->
-<rect fill="#1a0a10" height="50" rx="10" stroke="#fb7185" stroke-width="1.8" width="130" x="30" y="30"></rect>
-<text fill="#fb7185" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="95" y="52">ê°Å¸Â§âê¢â¬Âê°Å¸âÂ¼ Cliente</text>
-<text fill="#fecdd3" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="95" y="70">reaêÂ§êÂ£o, pedido, reclamaêÂ§êÂ£o</text>
-<!-- Fonte 2: Dados -->
-<rect fill="#1a0a10" height="50" rx="10" stroke="#fb7185" stroke-width="1.8" width="130" x="30" y="95"></rect>
-<text fill="#fb7185" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="95" y="117">ê°Å¸âÅ  Dados</text>
-<text fill="#fecdd3" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="95" y="135">mêÂ©tricas, engajamento, uso</text>
-<!-- Fonte 3: Erro -->
-<rect fill="#1a0a10" height="50" rx="10" stroke="#38bdf8" stroke-width="1.8" width="130" x="200" y="62"></rect>
-<text fill="#38bdf8" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="265" y="84">ê¢Å¡Â ê¯Â¸Â Erro</text>
-<text fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="265" y="102">o que falhou e por quêÂª</text>
-<!-- Setas para centro -->
-<path d="M160,55 L390,88" fill="none" marker-end="url(#m61-ah)" opacity="0.6" stroke="#fb7185" stroke-width="1.5"></path>
-<path d="M160,120 L390,92" fill="none" marker-end="url(#m61-ah)" opacity="0.6" stroke="#fb7185" stroke-width="1.5"></path>
-<path d="M330,87 L390,90" fill="none" marker-end="url(#m61-ahc)" opacity="0.7" stroke="#38bdf8" stroke-width="1.5"></path>
-<!-- Centro: Sistema -->
-<g filter="url(#m61-glow)"><rect fill="#2a0f16" height="64" rx="14" stroke="url(#m61-grad)" stroke-width="2.5" width="180" x="390" y="60"></rect></g>
-<text fill="#fb7185" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="480" y="88">Sistema</text>
-<text fill="#fecdd3" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="480" y="108">de EvoluêÂ§êÂ£o</text>
-<!-- SaêÂ­da -->
-<path d="M570,92 L690,92" fill="none" marker-end="url(#m61-ah)" opacity="0.7" stroke="#fb7185" stroke-width="2"></path>
-<rect fill="#0f2a1a" height="50" rx="10" stroke="#34d399" stroke-width="1.8" width="160" x="690" y="67"></rect>
-<text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="770" y="89">Artefato</text>
-<text fill="#a7e8cd" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="770" y="107">atualizado e melhorado</text>
-</svg>
-</div>
-<div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-6">
-<h4 class="font-semibold text-blue-400 mb-3">ê°Å¸âÂ O sinal mais subestimado: o erro</h4>
-<p class="text-neutral-300 text-sm">A maioria das pessoas processa apenas feedback positivo. Cliente que elogia, post que engaja, tarefa que deu certo. Mas o erro êÂ© o sinal mais honesto que o sistema envia: ele aponta exatamente onde a hipêÂ³tese estava errada ê¢â¬â e hipêÂ³tese errada corrigida vale mais do que hipêÂ³tese certa confirmada.</p>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<h4 class="font-semibold text-primary mb-2">ê°Å¸âÂ¡ Conceitos-chave</h4>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Feedback cliente</span><p class="text-neutral-400 text-xs mt-1">sinal externo direto</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">MêÂ©tricas</span><p class="text-neutral-400 text-xs mt-1">sinal quantitativo</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Erro documentado</span><p class="text-neutral-400 text-xs mt-1">hipêÂ³tese falsificada</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">3 fontes</span><p class="text-neutral-400 text-xs mt-1">cobertura completa</p></div>
-</div>
-</div>
-</section>
-<!-- TêâPICO 4: Fechar o loop -->
-<section class="mb-12" id="topico-4">
-<div class="flex items-start space-x-4 mb-6">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-lg">4</span>
-</div>
-<div>
-<h2 class="text-2xl font-bold">Fechar o loop</h2>
-<p class="text-neutral-400 mt-1">Aprendizado que nêÂ£o vira artefato nêÂ£o existe no prêÂ³ximo ciclo.</p>
-</div>
-</div>
-<p class="text-neutral-300 mb-6">O loop sêÂ³ fecha quando o aprendizado deixa de ser intenêÂ§êÂ£o e se torna mudanêÂ§a concreta em algum artefato do seu sistema. "Vou fazer diferente da prêÂ³xima vez" nêÂ£o fecha o loop ê¢â¬â atualizar o prompt fecha.</p>
-<!-- Timeline: como fechar o loop -->
-<div class="space-y-5 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-sm">1</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-white mb-1">Identifique o aprendizado especêÂ­fico</h4>
-<p class="text-sm text-neutral-400 mb-2">NêÂ£o "aprendi sobre têÂ­tulo", mas "têÂ­tulos com nêÂºmero especêÂ­fico (ex.: 7, 11, 23) tiveram CTR 40% maior nos meus dados".</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-sm">2</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-white mb-1">Localize o artefato que deve ser atualizado</h4>
-<p class="text-sm text-neutral-400 mb-2">Qual prompt, briefing ou playbook contêÂ©m a instruêÂ§êÂ£o sobre têÂ­tulos? Abra esse arquivo.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-sm">3</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-white mb-1">FaêÂ§a a atualizaêÂ§êÂ£o agora (nêÂ£o depois)</h4>
-<p class="text-sm text-neutral-400 mb-2">Adicione a regra aprendida. Versione: v1.0 ê¢â â v1.1. O loop sêÂ³ fecha quando o arquivo muda.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-sm">4</span>
-</div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold text-white mb-1">Anote no log de decisêÂµes</h4>
-<p class="text-sm text-neutral-400 mb-2">Uma linha: data + o que mudou + por quêÂª. Em 6 meses vocêÂª vai agradecer por ter esse histêÂ³rico.</p>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<h4 class="font-semibold text-primary mb-2">ê°Å¸âÂ¡ Conceitos-chave</h4>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Artefato atualizado</span><p class="text-neutral-400 text-xs mt-1">loop fechado</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Versionamento</span><p class="text-neutral-400 text-xs mt-1">v1.0 ê¢â â v1.1</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Log de decisêÂ£o</span><p class="text-neutral-400 text-xs mt-1">memêÂ³ria persistente</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Agora, nêÂ£o depois</span><p class="text-neutral-400 text-xs mt-1">o menor passo possêÂ­vel</p></div>
-</div>
-</div>
-</section>
-<!-- TêâPICO 5: Refinamento contêÂ­nuo -->
-<section class="mb-12" id="topico-5">
-<div class="flex items-start space-x-4 mb-6">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-lg">5</span>
-</div>
-<div>
-<h2 class="text-2xl font-bold">Refinamento contêÂ­nuo de prompts/briefings/playbooks</h2>
-<p class="text-neutral-400 mt-1">A versêÂ£o 1.0 êÂ© um rascunho. Quem usa v4.0 opera em outra dimensêÂ£o.</p>
-</div>
-</div>
-<div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6">
-<h3 class="font-semibold text-rose-400 mb-3">ê°Å¸âË O que muda de v1.0 para v4.0?</h3>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-<div class="bg-dark-800/60 rounded-lg p-4 border border-dark-600">
-<div class="text-rose-400 font-bold text-lg mb-1">v1.0</div>
-<p class="text-sm text-neutral-400">GenêÂ©rico. Funciona em 60% dos casos. VocêÂª retrabalha os outros 40%.</p>
-</div>
-<div class="bg-dark-800/60 rounded-lg p-4 border border-dark-600">
-<div class="text-rose-400 font-bold text-lg mb-1">v2.0ê¢â¬â3.0</div>
-<p class="text-sm text-neutral-400">Incorporou os casos de borda. Taxa de aproveitamento sobe para 80ê¢â¬â85%.</p>
-</div>
-<div class="bg-dark-800/60 rounded-lg p-4 border border-dark-600">
-<div class="text-rose-400 font-bold text-lg mb-1">v4.0+</div>
-<p class="text-sm text-neutral-400">EspecêÂ­fico ao seu contexto. 90ê¢â¬â95% aproveitêÂ¡vel. VocêÂª parou de retrabalhar.</p>
-</div>
-</div>
-</div>
-<!-- Grid fazer/nêÂ£o fazer -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5">
-<h4 class="font-semibold text-red-400 mb-3">ê¢Åâ Sem refinamento</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>ê¢â¬Â¢ Usa o mesmo prompt hêÂ¡ 6 meses</li>
-<li>ê¢â¬Â¢ Reescreve manualmente o que a IA errou</li>
-<li>ê¢â¬Â¢ NêÂ£o sabe dizer qual versêÂ£o estêÂ¡ usando</li>
-<li>ê¢â¬Â¢ Cada tarefa comeêÂ§a quase do zero</li>
-</ul>
-</div>
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5">
-<h4 class="font-semibold text-emerald-400 mb-3">ê¢Åâ Com refinamento</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>ê¢â¬Â¢ Prompts têÂªm nêÂºmero de versêÂ£o explêÂ­cito</li>
-<li>ê¢â¬Â¢ Cada retrabalho vira instruêÂ§êÂ£o nova na prêÂ³xima versêÂ£o</li>
-<li>ê¢â¬Â¢ Sabe quando e por que cada versêÂ£o mudou</li>
-<li>ê¢â¬Â¢ Em 6 meses: tarefa leva 1/3 do tempo original</li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<h4 class="font-semibold text-primary mb-2">ê°Å¸âÂ¡ Conceitos-chave</h4>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Versionamento</span><p class="text-neutral-400 text-xs mt-1">v1.0, v2.0...</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Retrabalho ê¢â â regra</span><p class="text-neutral-400 text-xs mt-1">nêÂ£o repetir o erro</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Qualidade composta</span><p class="text-neutral-400 text-xs mt-1">cada ciclo melhora</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Prompt v4.0</span><p class="text-neutral-400 text-xs mt-1">12 ciclos incorporados</p></div>
-</div>
-</div>
-</section>
-<!-- TêâPICO 6: HistêÂ³rico de decisêÂµes -->
-<section class="mb-12" id="topico-6">
-<div class="flex items-start space-x-4 mb-6">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-lg">6</span>
-</div>
-<div>
-<h2 class="text-2xl font-bold">HistêÂ³rico de decisêÂµes como ativo</h2>
-<p class="text-neutral-400 mt-1">O manual do seu sistema que ninguêÂ©m mais tem.</p>
-</div>
-</div>
-<div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-6">
-<h4 class="font-semibold text-blue-400 mb-3">ê°Å¸âÂ Por que o histêÂ³rico vale mais do que os artefatos</h4>
-<p class="text-neutral-300 text-sm mb-3">Um prompt v4.0 te diz O QUE funciona. O histêÂ³rico de decisêÂµes te diz POR QUE cada mudanêÂ§a foi feita. Com o histêÂ³rico, vocêÂª consegue:</p>
-<ul class="space-y-1 text-sm text-neutral-300">
-<li>ê¢â¬Â¢ Adaptar o sistema para contextos novos (porque entende a lêÂ³gica, nêÂ£o sêÂ³ o artefato)</li>
-<li>ê¢â¬Â¢ Evitar reintroduzir algo que jêÂ¡ foi testado e descartado</li>
-<li>ê¢â¬Â¢ Ensinar o sistema para outra pessoa sem perder o raciocêÂ­nio por trêÂ¡s</li>
-<li>ê¢â¬Â¢ Recuperar decisêÂµes antigas quando o contexto volta a ser relevante</li>
-</ul>
-</div>
-<!-- Formato mêÂ­nimo do log -->
-<div class="bg-dark-800 border border-rose-500/30 rounded-xl p-6 mb-6 font-mono text-sm">
-<div class="text-rose-400 font-bold mb-3 text-base font-sans">ê°Å¸âÂ Formato mêÂ­nimo do log de decisêÂµes</div>
-<div class="space-y-2 text-neutral-300">
-<div class="border-b border-dark-600 pb-2">
-<span class="text-rose-400">2026-01-15</span> <span class="text-neutral-400">|</span> <span class="text-neutral-200">prompt-titulo v1.0 ê¢â â v1.1</span> <span class="text-neutral-400">|</span> <span class="text-neutral-400">adicionei instruêÂ§êÂ£o "nêÂºmero especêÂ­fico"</span> <span class="text-neutral-400">|</span> <span class="text-neutral-500">CTR 40% maior no vêÂ­deo de jan/26</span>
-</div>
-<div class="border-b border-dark-600 pb-2">
-<span class="text-rose-400">2026-02-03</span> <span class="text-neutral-400">|</span> <span class="text-neutral-200">briefing-cliente v2.0 ê¢â â v2.1</span> <span class="text-neutral-400">|</span> <span class="text-neutral-400">removido campo "pêÂºblico-alvo" genêÂ©rico</span> <span class="text-neutral-400">|</span> <span class="text-neutral-500">cliente B usou e disse que ficou vago</span>
-</div>
-<div>
-<span class="text-rose-400">2026-03-11</span> <span class="text-neutral-400">|</span> <span class="text-neutral-200">playbook-post v1.0</span> <span class="text-neutral-400">|</span> <span class="text-neutral-400">criado do zero com estrutura Dorê¢â âExê¢â âCTA</span> <span class="text-neutral-400">|</span> <span class="text-neutral-500">baseado no post de mar/26 que viralizou</span>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<h4 class="font-semibold text-primary mb-2">ê°Å¸âÂ¡ Conceitos-chave</h4>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Log de decisêÂ£o</span><p class="text-neutral-400 text-xs mt-1">data + mudanêÂ§a + motivo</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">RaciocêÂ­nio</span><p class="text-neutral-400 text-xs mt-1">o porquêÂª preservado</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Ativo intangêÂ­vel</span><p class="text-neutral-400 text-xs mt-1">o que ninguêÂ©m copia</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Formato mêÂ­nimo</span><p class="text-neutral-400 text-xs mt-1">1 linha por decisêÂ£o</p></div>
-</div>
-</div>
-</section>
-<!-- TêâPICO 7: Sinais de evoluêÂ§êÂ£o -->
-<section class="mb-12" id="topico-7">
-<div class="flex items-start space-x-4 mb-6">
-<div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center">
-<span class="text-rose-400 font-bold text-lg">7</span>
-</div>
-<div>
-<h2 class="text-2xl font-bold">Sinais de que o sistema evolui de verdade</h2>
-<p class="text-neutral-400 mt-1">Indicadores objetivos que eliminam a ilusêÂ£o de progresso.</p>
-</div>
-</div>
-<p class="text-neutral-300 mb-6">êâ° fêÂ¡cil se sentir evoluindo enquanto apenas fica ocupado. Os indicadores abaixo sêÂ£o objetivos ê¢â¬â ou o artefato mudou ou nêÂ£o mudou.</p>
-<!-- Grid sinais positivos/negativos -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5">
-<h4 class="font-semibold text-emerald-400 mb-3">ê¢Åâ Sistema evoluindo ê¢â¬â sinais</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>ê¢â¬Â¢ Algum prompt tem versêÂ£o ê¢â°Â¥ 2.0</li>
-<li>ê¢â¬Â¢ Pelo menos 1 artefato atualizado nos êÂºltimos 30 dias</li>
-<li>ê¢â¬Â¢ Existe pelo menos 1 erro documentado no log</li>
-<li>ê¢â¬Â¢ Tempo mêÂ©dio de tarefa recorrente estêÂ¡ caindo</li>
-<li>ê¢â¬Â¢ VocêÂª consegue explicar por que a versêÂ£o atual êÂ© melhor que a anterior</li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5">
-<h4 class="font-semibold text-red-400 mb-3">ê¢Åâ Sistema sêÂ³ rodando ê¢â¬â sinais</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>ê¢â¬Â¢ Todos os prompts ainda sêÂ£o v1.0</li>
-<li>ê¢â¬Â¢ NêÂ£o houve nenhuma atualizaêÂ§êÂ£o de artefato neste mêÂªs</li>
-<li>ê¢â¬Â¢ Erros sêÂ£o esquecidos depois de resolvidos</li>
-<li>ê¢â¬Â¢ Tarefas recorrentes levam o mesmo tempo de sempre</li>
-<li>ê¢â¬Â¢ "EvoluêÂ§êÂ£o" existe sêÂ³ como intenêÂ§êÂ£o, nêÂ£o como arquivo</li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<h4 class="font-semibold text-primary mb-2">ê°Å¸Å½Â¯ PrêÂ¡tica: aplique agora</h4>
-<p class="text-neutral-300 text-sm mb-3">Pegue 1 trabalho recente. Aplique as 8 perguntas pêÂ³s-resultado. Identifique 1 artefato que deve ser atualizado com o aprendizado. Atualize-o. VocêÂª acabou de fechar o primeiro loop desta trilha.</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Indicadores</span><p class="text-neutral-400 text-xs mt-1">objetivos, nêÂ£o subjetivos</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Auditoria</span><p class="text-neutral-400 text-xs mt-1">mensal, 15 min</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Loop aberto</span><p class="text-neutral-400 text-xs mt-1">detectêÂ¡vel e corrigêÂ­vel</p></div>
-<div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">EvoluêÂ§êÂ£o real</span><p class="text-neutral-400 text-xs mt-1">arquivo mudou = evoluiu</p></div>
-</div>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-rose-900/40 via-dark-800 to-dark-800 rounded-xl border border-rose-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center">
-<span class="mr-3">ê°Å¸âÅ¡</span> Resumo do MêÂ³dulo 6.1
-        </h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-<div class="space-y-2">
-<h3 class="font-semibold text-rose-400 mb-2">O que vocêÂª aprendeu:</h3>
-<div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">ê¢Åâ</span><span class="text-neutral-300">Por que comemorar sem extrair êÂ© sorte desperdiêÂ§ada</span></div>
-<div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">ê¢Åâ</span><span class="text-neutral-300">O protocolo das 8 perguntas pêÂ³s-resultado</span></div>
-<div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">ê¢Åâ</span><span class="text-neutral-300">As 3 fontes de feedback (cliente, dados, erro)</span></div>
-<div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">ê¢Åâ</span><span class="text-neutral-300">Como fechar o loop: aprendizado vira artefato</span></div>
-<div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">ê¢Åâ</span><span class="text-neutral-300">Refinamento contêÂ­nuo: v1.0 ê¢â â v4.0</span></div>
-<div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">ê¢Åâ</span><span class="text-neutral-300">HistêÂ³rico de decisêÂµes como ativo êÂºnico</span></div>
-<div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">ê¢Åâ</span><span class="text-neutral-300">Sinais objetivos de evoluêÂ§êÂ£o vs. apenas rodar</span></div>
-</div>
-<div>
-<h3 class="font-semibold text-rose-400 mb-2">Ritual de EvoluêÂ§êÂ£o ê¢â¬â Kit T6:</h3>
-<div class="bg-dark-800/60 border border-dark-600 rounded-lg p-4 font-mono text-xs space-y-1.5">
-<p class="text-neutral-200">Funcionou: [...]</p>
-<p class="text-neutral-400">Por quêÂª: [...]</p>
-<p class="text-neutral-200">Ajustar: [...]</p>
-<p class="text-neutral-400">Vira regra nova? [...]</p>
-<p class="text-neutral-200">PrêÂ³ximo ciclo comeêÂ§a com: [...]</p>
-</div>
-<p class="text-xs text-neutral-500 mt-2">Aplique apêÂ³s cada entrega relevante. 30 minutos que valem mais do que o prêÂ³ximo projeto.</p>
-</div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-6">
-<h3 class="font-semibold text-rose-400 mb-2">ê°Å¸âÂ¦ EntregêÂ¡vel deste mêÂ³dulo:</h3>
-<p class="text-neutral-300 text-sm">FaêÂ§a <strong>1 retrêÂ´</strong> de um trabalho recente seu aplicando as 8 perguntas pêÂ³s-resultado ê¢â¬â e saia com <strong>3 melhorias concretas</strong> pro prêÂ³ximo ciclo. Guarde junto ao Ritual de EvoluêÂ§êÂ£o (Kit T6): êÂ© o motor que vai alimentar o capstone do mêÂ³dulo 6.2.</p>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-6">
-<h3 class="font-semibold text-rose-400 mb-2">PrêÂ³ximo MêÂ³dulo:</h3>
-<p class="text-neutral-300">6.2 ê¢â¬â InteligêÂªncia operacional acumulada (CAPSTONE): as 6 camadas unidas, a vantagem composta, o Mapa do seu Sistema de Conhecimento de IA e como apresentêÂ¡-lo ao mundo.</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">
-            ê¢â Â êÂndice da Trilha
-          </a>
-<a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-6-2.html">
-            PrêÂ³ximo MêÂ³dulo ê¢â â
-          </a>
-</div>
-</div>
-</section>
-</main>
-<!-- FOOTER -->
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Engenharia de Conhecimento da IA ê¢â¬â PirêÂ¢mide da InteligêÂªncia Aplicada êÂ· 2026</p>
-<p class="mt-2">Um curso <a class="text-sky-400 hover:text-sky-300 font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    // Theme toggle
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) .text-rose-400{color:#9f1239}html:not(.dark) .bg-rose-500\/20{background-color:rgba(225,29,72,.12)}html:not(.dark) .bg-rose-500\/10{background-color:rgba(225,29,72,.08)}html:not(.dark) .border-rose-500\/30{border-color:rgba(225,29,72,.25)}html:not(.dark) .hover\:bg-rose-500\/30:hover{background-color:rgba(225,29,72,.18)}html:not(.dark) .bg-rose-900\/20{background-color:rgba(225,29,72,.06)}html:not(.dark) .hover\:text-rose-400:hover{color:#9f1239}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(225,29,72,.08)}html:not(.dark) .group:hover .group-hover\:text-rose-400{color:#9f1239}html:not(.dark) .hover\:border-rose-500\/30:hover{border-color:rgba(225,29,72,.25)}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .hover\:text-amber-400:hover{color:#6C67BD}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(217,119,6,.08)}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-900\/20{background-color:rgba(37,99,235,.06)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.06)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(5,150,105,.06)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6C67BD}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .border-primary\/30{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697B93}html:not(.dark) .text-yellow-400{color:#6C67BD}html:not(.dark) .hover\:text-sky-300:hover{color:#697B93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6C67BD}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-aiengenharia/curso/trilha6/modulo-6-1.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-aiengenharia/en/curso/trilha6/modulo-6-1.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-aiengenharia/es/curso/trilha6/modulo-6-1.html" hreflang="es" rel="alternate"></head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-6-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha6/modulo-6-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha6/modulo-6-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🔺</span> <span class="font-bold text-lg hidden sm:inline">Pirâmide da IA</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/arckhe-aiengenharia" target="_blank">ARCKHÉ AI</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors" href="../trilha1/index.html"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Prompt</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors" href="../trilha2/index.html"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Intenção</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors" href="../trilha3/index.html"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Contexto</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors" href="../trilha4/index.html"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Aproveitamento</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors" href="../trilha5/index.html"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Arquitetura</span> </a> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-400 bg-rose-500/10" href="index.html"> <span class="sm:hidden">T6</span><span class="hidden sm:inline">Evolução</span> </a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"> <path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-rose-400" href="../../index.html">Inicio</a> <span>/</span> <a class="hover:text-rose-400" href="index.html">Trilha 6</a> <span>/</span> <span class="text-rose-400">Modulo 6.1</span> </div> </nav> <header class="bg-gradient-to-br from-rose-900/30 via-dark-800 to-dark-800 py-10 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-rose-500/20 text-rose-400 text-xs font-semibold rounded-full mb-4"> MODULO 6.1 </span> <h1 class="text-2xl sm:text-3xl font-bold mb-3">🔁 O ciclo que aprende</h1> <p class="text-neutral-400 max-w-3xl">Você chegou até aqui porque aprendeu a montar o sistema. Agora vem a camada que separa quem cresce de quem estagna: fechar o loop. Cada resultado é uma aula — se você souber extrair o porquê.</p> <div class="grid grid-cols-4 gap-3 mt-6 max-w-xl"> <div class="bg-dark-800/50 rounded-lg p-2 border border-dark-600 text-center"> <div class="text-lg font-bold text-rose-400">7</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-2 border border-dark-600 text-center"> <div class="text-lg font-bold text-rose-400">~50</div> <div class="text-xs text-neutral-400">Minutos</div> </div> <div class="bg-dark-800/50 rounded-lg p-2 border border-dark-600 text-center"> <div class="text-lg font-bold text-rose-400">Avançado</div> <div class="text-xs text-neutral-400">Nível</div> </div> <div class="bg-dark-800/50 rounded-lg p-2 border border-dark-600 text-center"> <div class="text-lg font-bold text-rose-400">Prática</div> <div class="text-xs text-neutral-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-12" id="topico-1"> <div class="flex items-start space-x-4 mb-6"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-lg">1</span> </div> <div> <h2 class="text-2xl font-bold">Comemorar não basta — extrair o porquê</h2> <p class="text-neutral-400 mt-1">O vídeo bombou. O canal seguiu igual. Seis meses depois ninguém sabe replicar.</p> </div> </div> <div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6"> <h3 class="font-semibold text-rose-400 mb-3">🎬 O caso que define esta trilha</h3> <p class="text-neutral-300 mb-3">Um criador de conteúdo publica um vídeo que faz 50× a média do canal. Reação natural: comemora, agradece nos comentários, passa para o próximo. Seis meses depois, o canal está na média de sempre — e ninguém consegue explicar por que aquele vídeo explodiu.</p> <p class="text-neutral-300">O sistema estava rodando. Não estava evoluindo. A diferença: <strong class="text-rose-400">faltou o ciclo que transforma resultado em aprendizado.</strong></p> </div> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5"> <h4 class="font-semibold text-red-400 mb-3">✗ Sistema só rodando</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Celebra o resultado, segue em frente</li> <li>• Não anota o que foi diferente</li> <li>• Atribui o sucesso à sorte ou ao algoritmo</li> <li>• Próximo ciclo começa do zero</li> <li>• Em 6 meses: mesma média de antes</li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5"> <h4 class="font-semibold text-emerald-400 mb-3">✓ Sistema evoluindo</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Celebra 5 minutos, analisa 30</li> <li>• Documenta as variáveis que diferiram</li> <li>• Identifica o fator replicável</li> <li>• Atualiza o playbook antes do próximo ciclo</li> <li>• Em 6 meses: nova média 3–5× acima</li> </ul> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <h4 class="font-semibold text-primary mb-2">💡 Conceitos-chave</h4> <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Ciclo aberto</span><p class="text-neutral-400 text-xs mt-1">resultado sem extração</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Ciclo fechado</span><p class="text-neutral-400 text-xs mt-1">resultado → aprendizado</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Análise</span><p class="text-neutral-400 text-xs mt-1">extração deliberada</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Artefato</span><p class="text-neutral-400 text-xs mt-1">aprendizado registrado</p></div> </div> </div> </section> <section class="mb-12" id="topico-2"> <div class="flex items-start space-x-4 mb-6"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-lg">2</span> </div> <div> <h2 class="text-2xl font-bold">As 8 perguntas pós-resultado</h2> <p class="text-neutral-400 mt-1">O protocolo que transforma qualquer resultado em dado acionável.</p> </div> </div> <p class="text-neutral-300 mb-6">Aplique após qualquer resultado relevante — positivo ou negativo. São 30 minutos que valem mais do que o próximo projeto inteiro.</p> <div class="bg-dark-800 border border-rose-500/30 rounded-xl p-6 mb-6 font-mono text-sm"> <div class="text-rose-400 font-bold mb-4 text-base font-sans">📋 Protocolo pós-resultado — Kit T6</div> <div class="space-y-3"> <div class="flex items-start space-x-3"> <span class="text-rose-400 font-bold w-5 flex-shrink-0">1.</span> <div><span class="text-neutral-200">TEMA:</span> <span class="text-neutral-400">o assunto real que ressoou (vs. o que você achava que ia ressoar)</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-rose-400 font-bold w-5 flex-shrink-0">2.</span> <div><span class="text-neutral-200">TÍTULO:</span> <span class="text-neutral-400">qual palavra ou estrutura de título fez diferença</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-rose-400 font-bold w-5 flex-shrink-0">3.</span> <div><span class="text-neutral-200">IMAGEM:</span> <span class="text-neutral-400">thumbnail/visual — o que foi diferente</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-rose-400 font-bold w-5 flex-shrink-0">4.</span> <div><span class="text-neutral-200">PROMESSA:</span> <span class="text-neutral-400">qual dor/desejo específico foi ativado na abertura</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-rose-400 font-bold w-5 flex-shrink-0">5.</span> <div><span class="text-neutral-200">ESTRUTURA:</span> <span class="text-neutral-400">como o conteúdo foi organizado (lista, história, comparação)</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-rose-400 font-bold w-5 flex-shrink-0">6.</span> <div><span class="text-neutral-200">COMENTÁRIOS:</span> <span class="text-neutral-400">as 3 palavras mais repetidas nos comentários positivos</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-rose-400 font-bold w-5 flex-shrink-0">7.</span> <div><span class="text-neutral-200">REPETIR:</span> <span class="text-neutral-400">qual elemento é replicável no próximo ciclo? (anote exatamente)</span></div> </div> <div class="flex items-start space-x-3"> <span class="text-rose-400 font-bold w-5 flex-shrink-0">8.</span> <div><span class="text-neutral-200">AJUSTAR:</span> <span class="text-neutral-400">o que NÃO repetir — o que parece bom mas não foi o fator</span></div> </div> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <h4 class="font-semibold text-primary mb-2">💡 Conceitos-chave</h4> <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Protocolo fixo</span><p class="text-neutral-400 text-xs mt-1">elimina seletividade</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">8 variáveis</span><p class="text-neutral-400 text-xs mt-1">cobertura sistemática</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Fator replicável</span><p class="text-neutral-400 text-xs mt-1">o que muda o próximo</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">30 min</span><p class="text-neutral-400 text-xs mt-1">tempo mínimo viável</p></div> </div> </div> </section> <section class="mb-12" id="topico-3"> <div class="flex items-start space-x-4 mb-6"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-lg">3</span> </div> <div> <h2 class="text-2xl font-bold">Feedback como combustível</h2> <p class="text-neutral-400 mt-1">Três fontes que a maioria ignora — e que contêm o sinal mais honesto do sistema.</p> </div> </div> <div class="rounded-xl border border-rose-500/30 bg-dark-900/40 p-3 mb-6 overflow-hidden"> <svg aria-label="Três fontes de feedback — Cliente, Dados e Erro — convergem no Sistema de Evolução" class="w-full h-auto" role="img" viewbox="0 0 900 180"> <defs> <lineargradient id="m61-grad" x1="0" x2="1" y1="0" y2="1"> <stop offset="0" stop-color="#fb7185"></stop><stop offset="1" stop-color="#f43f5e"></stop> </lineargradient> <filter height="180%" id="m61-glow" width="180%" x="-40%" y="-40%"> <fegaussianblur result="b" stddeviation="1.5"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge> </filter> <pattern height="28" id="m61-grid" patternunits="userSpaceOnUse" width="28"> <circle cx="1.2" cy="1.2" fill="#f43f5e" opacity="0.09" r="1.2"></circle> </pattern> <marker id="m61-ah" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#fb7185"></path></marker> <marker id="m61-ahc" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4"><path d="M0,0 L7,4 L0,8 L2,4 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#m61-grid)" height="180" width="900" x="0" y="0"></rect> <rect fill="#1a0a10" height="50" rx="10" stroke="#fb7185" stroke-width="1.8" width="130" x="30" y="30"></rect> <text fill="#fb7185" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="95" y="52">🧑‍💼 Cliente</text> <text fill="#fecdd3" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="95" y="70">reação, pedido, reclamação</text> <rect fill="#1a0a10" height="50" rx="10" stroke="#fb7185" stroke-width="1.8" width="130" x="30" y="95"></rect> <text fill="#fb7185" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="95" y="117">📊 Dados</text> <text fill="#fecdd3" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="95" y="135">métricas, engajamento, uso</text> <rect fill="#1a0a10" height="50" rx="10" stroke="#697B93" stroke-width="1.8" width="130" x="200" y="62"></rect> <text fill="#697B93" font-family="Inter,sans-serif" font-size="14" font-weight="700" text-anchor="middle" x="265" y="84">⚠️ Erro</text> <text fill="#bae6fd" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="265" y="102">o que falhou e por quê</text> <path d="M160,55 L390,88" fill="none" marker-end="url(#m61-ah)" opacity="0.6" stroke="#fb7185" stroke-width="1.5"></path> <path d="M160,120 L390,92" fill="none" marker-end="url(#m61-ah)" opacity="0.6" stroke="#fb7185" stroke-width="1.5"></path> <path d="M330,87 L390,90" fill="none" marker-end="url(#m61-ahc)" opacity="0.7" stroke="#697B93" stroke-width="1.5"></path> <g filter="url(#m61-glow)"><rect fill="#2a0f16" height="64" rx="14" stroke="url(#m61-grad)" stroke-width="2.5" width="180" x="390" y="60"></rect></g> <text fill="#fb7185" font-family="Inter,sans-serif" font-size="16" font-weight="700" text-anchor="middle" x="480" y="88">Sistema</text> <text fill="#fecdd3" font-family="Inter,sans-serif" font-size="11" text-anchor="middle" x="480" y="108">de Evolução</text> <path d="M570,92 L690,92" fill="none" marker-end="url(#m61-ah)" opacity="0.7" stroke="#fb7185" stroke-width="2"></path> <rect fill="#0f2a1a" height="50" rx="10" stroke="#34d399" stroke-width="1.8" width="160" x="690" y="67"></rect> <text fill="#34d399" font-family="Inter,sans-serif" font-size="13" font-weight="700" text-anchor="middle" x="770" y="89">Artefato</text> <text fill="#a7e8cd" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="770" y="107">atualizado e melhorado</text> </svg> </div> <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-6"> <h4 class="font-semibold text-blue-400 mb-3">🔍 O sinal mais subestimado: o erro</h4> <p class="text-neutral-300 text-sm">A maioria das pessoas processa apenas feedback positivo. Cliente que elogia, post que engaja, tarefa que deu certo. Mas o erro é o sinal mais honesto que o sistema envia: ele aponta exatamente onde a hipótese estava errada — e hipótese errada corrigida vale mais do que hipótese certa confirmada.</p> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <h4 class="font-semibold text-primary mb-2">💡 Conceitos-chave</h4> <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Feedback cliente</span><p class="text-neutral-400 text-xs mt-1">sinal externo direto</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Métricas</span><p class="text-neutral-400 text-xs mt-1">sinal quantitativo</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Erro documentado</span><p class="text-neutral-400 text-xs mt-1">hipótese falsificada</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">3 fontes</span><p class="text-neutral-400 text-xs mt-1">cobertura completa</p></div> </div> </div> </section> <section class="mb-12" id="topico-4"> <div class="flex items-start space-x-4 mb-6"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-lg">4</span> </div> <div> <h2 class="text-2xl font-bold">Fechar o loop</h2> <p class="text-neutral-400 mt-1">Aprendizado que não vira artefato não existe no próximo ciclo.</p> </div> </div> <p class="text-neutral-300 mb-6">O loop só fecha quando o aprendizado deixa de ser intenção e se torna mudança concreta em algum artefato do seu sistema. "Vou fazer diferente da próxima vez" não fecha o loop — atualizar o prompt fecha.</p> <div class="space-y-5 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-sm">1</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Identifique o aprendizado específico</h4> <p class="text-sm text-neutral-400 mb-2">Não "aprendi sobre título", mas "títulos com número específico (ex.: 7, 11, 23) tiveram CTR 40% maior nos meus dados".</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-sm">2</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Localize o artefato que deve ser atualizado</h4> <p class="text-sm text-neutral-400 mb-2">Qual prompt, briefing ou playbook contém a instrução sobre títulos? Abra esse arquivo.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-sm">3</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Faça a atualização agora (não depois)</h4> <p class="text-sm text-neutral-400 mb-2">Adicione a regra aprendida. Versione: v1.0 → v1.1. O loop só fecha quando o arquivo muda.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-sm">4</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold text-white mb-1">Anote no log de decisões</h4> <p class="text-sm text-neutral-400 mb-2">Uma linha: data + o que mudou + por quê. Em 6 meses você vai agradecer por ter esse histórico.</p> </div> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <h4 class="font-semibold text-primary mb-2">💡 Conceitos-chave</h4> <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Artefato atualizado</span><p class="text-neutral-400 text-xs mt-1">loop fechado</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Versionamento</span><p class="text-neutral-400 text-xs mt-1">v1.0 → v1.1</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Log de decisão</span><p class="text-neutral-400 text-xs mt-1">memória persistente</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Agora, não depois</span><p class="text-neutral-400 text-xs mt-1">o menor passo possível</p></div> </div> </div> </section> <section class="mb-12" id="topico-5"> <div class="flex items-start space-x-4 mb-6"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-lg">5</span> </div> <div> <h2 class="text-2xl font-bold">Refinamento contínuo de prompts/briefings/playbooks</h2> <p class="text-neutral-400 mt-1">A versão 1.0 é um rascunho. Quem usa v4.0 opera em outra dimensão.</p> </div> </div> <div class="bg-gradient-to-br from-rose-900/30 to-dark-800 rounded-xl border border-rose-500/30 p-6 mb-6"> <h3 class="font-semibold text-rose-400 mb-3">📈 O que muda de v1.0 para v4.0?</h3> <div class="grid grid-cols-1 sm:grid-cols-3 gap-4"> <div class="bg-dark-800/60 rounded-lg p-4 border border-dark-600"> <div class="text-rose-400 font-bold text-lg mb-1">v1.0</div> <p class="text-sm text-neutral-400">Genérico. Funciona em 60% dos casos. Você retrabalha os outros 40%.</p> </div> <div class="bg-dark-800/60 rounded-lg p-4 border border-dark-600"> <div class="text-rose-400 font-bold text-lg mb-1">v2.0–3.0</div> <p class="text-sm text-neutral-400">Incorporou os casos de borda. Taxa de aproveitamento sobe para 80–85%.</p> </div> <div class="bg-dark-800/60 rounded-lg p-4 border border-dark-600"> <div class="text-rose-400 font-bold text-lg mb-1">v4.0+</div> <p class="text-sm text-neutral-400">Específico ao seu contexto. 90–95% aproveitável. Você parou de retrabalhar.</p> </div> </div> </div> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5"> <h4 class="font-semibold text-red-400 mb-3">✗ Sem refinamento</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Usa o mesmo prompt há 6 meses</li> <li>• Reescreve manualmente o que a IA errou</li> <li>• Não sabe dizer qual versão está usando</li> <li>• Cada tarefa começa quase do zero</li> </ul> </div> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5"> <h4 class="font-semibold text-emerald-400 mb-3">✓ Com refinamento</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Prompts têm número de versão explícito</li> <li>• Cada retrabalho vira instrução nova na próxima versão</li> <li>• Sabe quando e por que cada versão mudou</li> <li>• Em 6 meses: tarefa leva 1/3 do tempo original</li> </ul> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <h4 class="font-semibold text-primary mb-2">💡 Conceitos-chave</h4> <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Versionamento</span><p class="text-neutral-400 text-xs mt-1">v1.0, v2.0...</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Retrabalho → regra</span><p class="text-neutral-400 text-xs mt-1">não repetir o erro</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Qualidade composta</span><p class="text-neutral-400 text-xs mt-1">cada ciclo melhora</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Prompt v4.0</span><p class="text-neutral-400 text-xs mt-1">12 ciclos incorporados</p></div> </div> </div> </section> <section class="mb-12" id="topico-6"> <div class="flex items-start space-x-4 mb-6"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-lg">6</span> </div> <div> <h2 class="text-2xl font-bold">Histórico de decisões como ativo</h2> <p class="text-neutral-400 mt-1">O manual do seu sistema que ninguém mais tem.</p> </div> </div> <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-5 mb-6"> <h4 class="font-semibold text-blue-400 mb-3">🔍 Por que o histórico vale mais do que os artefatos</h4> <p class="text-neutral-300 text-sm mb-3">Um prompt v4.0 te diz O QUE funciona. O histórico de decisões te diz POR QUE cada mudança foi feita. Com o histórico, você consegue:</p> <ul class="space-y-1 text-sm text-neutral-300"> <li>• Adaptar o sistema para contextos novos (porque entende a lógica, não só o artefato)</li> <li>• Evitar reintroduzir algo que já foi testado e descartado</li> <li>• Ensinar o sistema para outra pessoa sem perder o raciocínio por trás</li> <li>• Recuperar decisões antigas quando o contexto volta a ser relevante</li> </ul> </div> <div class="bg-dark-800 border border-rose-500/30 rounded-xl p-6 mb-6 font-mono text-sm"> <div class="text-rose-400 font-bold mb-3 text-base font-sans">📝 Formato mínimo do log de decisões</div> <div class="space-y-2 text-neutral-300"> <div class="border-b border-dark-600 pb-2"> <span class="text-rose-400">2026-01-15</span> <span class="text-neutral-400">|</span> <span class="text-neutral-200">prompt-titulo v1.0 → v1.1</span> <span class="text-neutral-400">|</span> <span class="text-neutral-400">adicionei instrução "número específico"</span> <span class="text-neutral-400">|</span> <span class="text-neutral-500">CTR 40% maior no vídeo de jan/26</span> </div> <div class="border-b border-dark-600 pb-2"> <span class="text-rose-400">2026-02-03</span> <span class="text-neutral-400">|</span> <span class="text-neutral-200">briefing-cliente v2.0 → v2.1</span> <span class="text-neutral-400">|</span> <span class="text-neutral-400">removido campo "público-alvo" genérico</span> <span class="text-neutral-400">|</span> <span class="text-neutral-500">cliente B usou e disse que ficou vago</span> </div> <div> <span class="text-rose-400">2026-03-11</span> <span class="text-neutral-400">|</span> <span class="text-neutral-200">playbook-post v1.0</span> <span class="text-neutral-400">|</span> <span class="text-neutral-400">criado do zero com estrutura Dor→Ex→CTA</span> <span class="text-neutral-400">|</span> <span class="text-neutral-500">baseado no post de mar/26 que viralizou</span> </div> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <h4 class="font-semibold text-primary mb-2">💡 Conceitos-chave</h4> <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Log de decisão</span><p class="text-neutral-400 text-xs mt-1">data + mudança + motivo</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Raciocínio</span><p class="text-neutral-400 text-xs mt-1">o porquê preservado</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Ativo intangível</span><p class="text-neutral-400 text-xs mt-1">o que ninguém copia</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Formato mínimo</span><p class="text-neutral-400 text-xs mt-1">1 linha por decisão</p></div> </div> </div> </section> <section class="mb-12" id="topico-7"> <div class="flex items-start space-x-4 mb-6"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-rose-500/20 flex items-center justify-center"> <span class="text-rose-400 font-bold text-lg">7</span> </div> <div> <h2 class="text-2xl font-bold">Sinais de que o sistema evolui de verdade</h2> <p class="text-neutral-400 mt-1">Indicadores objetivos que eliminam a ilusão de progresso.</p> </div> </div> <p class="text-neutral-300 mb-6">É fácil se sentir evoluindo enquanto apenas fica ocupado. Os indicadores abaixo são objetivos — ou o artefato mudou ou não mudou.</p> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-5"> <h4 class="font-semibold text-emerald-400 mb-3">✓ Sistema evoluindo — sinais</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Algum prompt tem versão ≥ 2.0</li> <li>• Pelo menos 1 artefato atualizado nos últimos 30 dias</li> <li>• Existe pelo menos 1 erro documentado no log</li> <li>• Tempo médio de tarefa recorrente está caindo</li> <li>• Você consegue explicar por que a versão atual é melhor que a anterior</li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-5"> <h4 class="font-semibold text-red-400 mb-3">✗ Sistema só rodando — sinais</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Todos os prompts ainda são v1.0</li> <li>• Não houve nenhuma atualização de artefato neste mês</li> <li>• Erros são esquecidos depois de resolvidos</li> <li>• Tarefas recorrentes levam o mesmo tempo de sempre</li> <li>• "Evolução" existe só como intenção, não como arquivo</li> </ul> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <h4 class="font-semibold text-primary mb-2">🎯 Prática: aplique agora</h4> <p class="text-neutral-300 text-sm mb-3">Pegue 1 trabalho recente. Aplique as 8 perguntas pós-resultado. Identifique 1 artefato que deve ser atualizado com o aprendizado. Atualize-o. Você acabou de fechar o primeiro loop desta trilha.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm"> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Indicadores</span><p class="text-neutral-400 text-xs mt-1">objetivos, não subjetivos</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Auditoria</span><p class="text-neutral-400 text-xs mt-1">mensal, 15 min</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Loop aberto</span><p class="text-neutral-400 text-xs mt-1">detectável e corrigível</p></div> <div class="bg-dark-800 rounded-lg p-3 text-center"><span class="text-rose-400 font-semibold">Evolução real</span><p class="text-neutral-400 text-xs mt-1">arquivo mudou = evoluiu</p></div> </div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-rose-900/40 via-dark-800 to-dark-800 rounded-xl border border-rose-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"> <span class="mr-3">📚</span> Resumo do Módulo 6.1 </h2> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"> <div class="space-y-2"> <h3 class="font-semibold text-rose-400 mb-2">O que você aprendeu:</h3> <div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">✓</span><span class="text-neutral-300">Por que comemorar sem extrair é sorte desperdiçada</span></div> <div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">✓</span><span class="text-neutral-300">O protocolo das 8 perguntas pós-resultado</span></div> <div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">✓</span><span class="text-neutral-300">As 3 fontes de feedback (cliente, dados, erro)</span></div> <div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">✓</span><span class="text-neutral-300">Como fechar o loop: aprendizado vira artefato</span></div> <div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">✓</span><span class="text-neutral-300">Refinamento contínuo: v1.0 → v4.0</span></div> <div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">✓</span><span class="text-neutral-300">Histórico de decisões como ativo único</span></div> <div class="flex items-center space-x-2 text-sm"><span class="text-emerald-400">✓</span><span class="text-neutral-300">Sinais objetivos de evolução vs. apenas rodar</span></div> </div> <div> <h3 class="font-semibold text-rose-400 mb-2">Ritual de Evolução — Kit T6:</h3> <div class="bg-dark-800/60 border border-dark-600 rounded-lg p-4 font-mono text-xs space-y-1.5"> <p class="text-neutral-200">Funcionou: [...]</p> <p class="text-neutral-400">Por quê: [...]</p> <p class="text-neutral-200">Ajustar: [...]</p> <p class="text-neutral-400">Vira regra nova? [...]</p> <p class="text-neutral-200">Próximo ciclo começa com: [...]</p> </div> <p class="text-xs text-neutral-500 mt-2">Aplique após cada entrega relevante. 30 minutos que valem mais do que o próximo projeto.</p> </div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-6"> <h3 class="font-semibold text-rose-400 mb-2">📦 Entregável deste módulo:</h3> <p class="text-neutral-300 text-sm">Faça <strong>1 retrô</strong> de um trabalho recente seu aplicando as 8 perguntas pós-resultado — e saia com <strong>3 melhorias concretas</strong> pro próximo ciclo. Guarde junto ao Ritual de Evolução (Kit T6): é o motor que vai alimentar o capstone do módulo 6.2.</p> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-6"> <h3 class="font-semibold text-rose-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">6.2 — Inteligência operacional acumulada (CAPSTONE): as 6 camadas unidas, a vantagem composta, o Mapa do seu Sistema de Conhecimento de IA e como apresentá-lo ao mundo.</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html"> ← Índice da Trilha </a> <a class="flex-1 text-center px-6 py-3 bg-rose-600 text-white rounded-lg font-semibold hover:bg-rose-500 transition-colors" href="modulo-6-2.html"> Próximo Módulo → </a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Engenharia de Conhecimento da IA — Pirâmide da Inteligência Aplicada · 2026</p> <p class="mt-2">Um curso <a class="text-sky-400 hover:text-sky-300 font-medium" href="https://linnoff88-dev.github.io/arckhe-aiengenharia/arckhe-aiengenharia" target="_blank">Arckhé</a></p> </div> </footer> <script> // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
@@ -661,7 +55,45 @@
     themeToggle.addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
       updateIcons();
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
